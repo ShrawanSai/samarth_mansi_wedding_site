@@ -1,0 +1,305 @@
+{
+  "previewMode": true,
+  "designStyle": "a",
+  "site": {
+    "baseUrl": "https://mansiandsamarth.com",
+    "pageTitle": "Mansi & Samarth | Wedding Invitation",
+    "ogTitle": "Mansi & Samarth — Wedding Invitation",
+    "ogDescription": "Together with our families, we warmly invite you to celebrate the beginning of our forever."
+  },
+  "access": {
+    "invalidTitle": "A Private Celebration",
+    "invalidEyebrow": "Mansi & Samarth",
+    "invalidMessage": "This wedding invitation is shared through personal links. Please open the invitation using the exact link sent to you on WhatsApp.",
+    "contactNote": "If your link has expired or isn't opening, please reach out to Mansi or Samarth's family."
+  },
+  "theme": {
+    "paper": "#FAF4E9",
+    "paperWarm": "#EFE3CF",
+    "paperCard": "#FDF9F1",
+    "espresso": "#261A16",
+    "caramel": "#6E5242",
+    "gold": "#C9964B",
+    "goldBright": "#E7C582",
+    "goldDeep": "#8B5E27",
+    "jewel": "#7A1F2B",
+    "jewelSoft": "#F6E9E6",
+    "dark": "#180F12",
+    "darkWarm": "#29171C",
+    "onDark": "#FBF3E4",
+    "onDarkMuted": "#D4C0AA",
+    "accent": "#8D2634",
+    "heroOverlay": "#160D10",
+    "fontHeading": "\"Cormorant Garamond\", Georgia, serif",
+    "fontBody": "\"Lora\", Georgia, serif",
+    "fontUI": "\"Lora\", Georgia, serif",
+    "photoWarmth": 0.04
+  },
+  "themePresets": {
+    "a": {
+      "label": "Direction A — Royal Golden Hour",
+      "designStyle": "a",
+      "theme": {
+        "paper": "#FAF4E9",
+        "paperWarm": "#EFE3CF",
+        "paperCard": "#FDF9F1",
+        "espresso": "#261A16",
+        "caramel": "#6E5242",
+        "gold": "#C9964B",
+        "goldBright": "#E7C582",
+        "goldDeep": "#8B5E27",
+        "jewel": "#7A1F2B",
+        "jewelSoft": "#F6E9E6",
+        "dark": "#180F12",
+        "darkWarm": "#29171C",
+        "onDark": "#FBF3E4",
+        "onDarkMuted": "#D4C0AA",
+        "accent": "#8D2634",
+        "heroOverlay": "#160D10",
+        "fontHeading": "\"Cormorant Garamond\", Georgia, serif",
+        "fontBody": "\"Lora\", Georgia, serif",
+        "fontUI": "\"Lora\", Georgia, serif",
+        "photoWarmth": 0.04
+      }
+    },
+    "b": {
+      "label": "Direction B — Royal Heritage Palace",
+      "designStyle": "b",
+      "theme": {
+        "paper": "#F5E9D6",
+        "paperWarm": "#E8D5B8",
+        "paperCard": "#FAF1E2",
+        "espresso": "#241118",
+        "caramel": "#633D47",
+        "gold": "#D4A34F",
+        "goldBright": "#F0CF86",
+        "goldDeep": "#946422",
+        "jewel": "#5C1328",
+        "jewelSoft": "#32101B",
+        "dark": "#16070D",
+        "darkWarm": "#290D18",
+        "onDark": "#FBF1DF",
+        "onDarkMuted": "#DEC6A4",
+        "accent": "#D4A34F",
+        "heroOverlay": "#14060C",
+        "fontHeading": "\"Cormorant Garamond\", Georgia, serif",
+        "fontBody": "\"Lora\", Georgia, serif",
+        "fontUI": "\"Lora\", Georgia, serif",
+        "photoWarmth": 0.03
+      }
+    }
+  },
+  "couple": {
+    "bride": "Mansi",
+    "groom": "Samarth",
+    "initials": "M & S",
+    "brideIntro": "Write a little about Mansi here — her warmth, the little things she loves, and the joy she brings to every room.",
+    "groomIntro": "Write a little about Samarth here — his quirks, his favourite moments, and what makes him unmistakably himself.",
+    "invitation": "Together with our families, we invite you to celebrate the start of our forever.",
+    "meetIntro": "Two souls, two worlds, one golden chapter unfolding.",
+    "ceremonialHindi": "मंगलमय मिलन",
+    "ceremonialGujarati": "શુભ લગ્ન",
+    "signoff": "With all our love and blessings,",
+    "city": "Surat, Gujarat",
+    "weddingDate": "2027-02-21",
+    "countdownAt": "2027-02-21T11:00:00+05:30",
+    "timezone": "Asia/Kolkata"
+  },
+  "story": {
+    "masthead": "The M & S Chronicle",
+    "edition": "Special Wedding Edition",
+    "volume": "Vol. I · Est. Forever",
+    "headline": "The Beginning of Forever",
+    "subtitle": "From a quiet first hello to a lifetime side by side.",
+    "opening": "Every unforgettable story begins with a single unhurried moment. Replace this opening paragraph with how you first met, the laughter that followed, and the day you both knew this was forever.",
+    "closing": "And now, our favourite chapter begins with you.",
+    "photoCaption": "Two smiles, one promise — captured in timeless monochrome.",
+    "milestones": [
+      {
+        "title": "The First Hello",
+        "date": "Add your date",
+        "text": "Share how your paths first crossed and what made that day memorable.",
+        "photo": "assets/story/milestone-1.jpg",
+        "photoPosition": "50% 82%"
+      },
+      {
+        "title": "The Little Adventures",
+        "date": "Add your date",
+        "text": "A favourite trip, late-night conversation, or shared family tradition.",
+        "photo": "assets/story/milestone-2.jpg",
+        "photoPosition": "50% 42%"
+      },
+      {
+        "title": "The Big Question",
+        "date": "Add your date",
+        "text": "The moment you said yes to building a life together.",
+        "photo": "assets/story/milestone-3.jpg",
+        "photoPosition": "50% 62%"
+      }
+    ]
+  },
+  "venues": [
+    {
+      "id": "garden",
+      "name": "The Courtyard Gardens (Sample)",
+      "address": "Surat, Gujarat — replace with your actual daytime venue address.",
+      "notes": "Valet parking available at Gate 2. Please arrive 15 minutes early.",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Surat%2C%20Gujarat%2C%20India",
+      "mapLabel": "Open in Google Maps"
+    },
+    {
+      "id": "celebration",
+      "name": "The Grand Pavilion (Sample)",
+      "address": "Surat, Gujarat — replace with your actual evening & wedding venue address.",
+      "notes": "Dedicated guest entry via the East Lawn. Valet and shuttle assistance at arrival.",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Surat%2C%20Gujarat%2C%20India",
+      "mapLabel": "Open in Google Maps"
+    }
+  ],
+  "events": [
+    {
+      "id": "haldi",
+      "name": "Haldi",
+      "ceremonial": "हल्दी",
+      "ceremonialLang": "hi",
+      "date": "2027-02-20",
+      "start": "10:00",
+      "end": "12:00",
+      "venueId": "garden",
+      "tagline": "Sunlit blessings & floral showers",
+      "description": "A radiant morning of turmeric, marigold petals, music, and joyous blessings under the open sky.",
+      "attire": "Shades of Pink",
+      "attireNote": "Festive Indian silhouettes in rose, blush, and joyful pinks.",
+      "colors": [
+        { "name": "Blush", "hex": "#F4C9C6" },
+        { "name": "Rose", "hex": "#E8A2AC" },
+        { "name": "Fuchsia", "hex": "#C94D79" }
+      ],
+      "illustrationAlt": "Fine-line Indian heritage illustration of haldi bowls, kalash, and marigolds"
+    },
+    {
+      "id": "mehendi",
+      "name": "Mehendi",
+      "ceremonial": "मेहंदी",
+      "ceremonialLang": "hi",
+      "date": "2027-02-20",
+      "start": "15:00",
+      "end": "17:30",
+      "venueId": "garden",
+      "tagline": "Henna, folk songs & afternoon chai",
+      "description": "A relaxed, colourful afternoon filled with intricate henna art, laughter, and sweet celebrations.",
+      "attire": "Garden Greens",
+      "attireNote": "Breezy festive wear in sage, olive, emerald, and botanical tones.",
+      "colors": [
+        { "name": "Sage", "hex": "#A3AE86" },
+        { "name": "Olive", "hex": "#6B7744" },
+        { "name": "Forest", "hex": "#365542" }
+      ],
+      "illustrationAlt": "Fine-line Indian heritage illustration of henna-adorned hands and botanicals"
+    },
+    {
+      "id": "sangeet",
+      "name": "Sangeet",
+      "ceremonial": "संगीत",
+      "ceremonialLang": "hi",
+      "date": "2027-02-20",
+      "start": "19:30",
+      "end": "23:00",
+      "venueId": "celebration",
+      "tagline": "An evening of rhythm & celebration",
+      "description": "A dazzling night of family performances, live melodies, and dancing under warm lantern light.",
+      "attire": "Evening Glamour",
+      "attireNote": "Sparkling jewel tones and celebratory Indo-western or ethnic evening wear.",
+      "colors": [
+        { "name": "Ruby", "hex": "#7E3040" },
+        { "name": "Sapphire", "hex": "#2C4675" },
+        { "name": "Antique Gold", "hex": "#C6A269" }
+      ],
+      "illustrationAlt": "Fine-line Indian heritage illustration of sitar, tabla, ghungroo, and lanterns"
+    },
+    {
+      "id": "wedding",
+      "name": "The Wedding",
+      "ceremonial": "શુભ લગ્ન",
+      "ceremonialLang": "gu",
+      "date": "2027-02-21",
+      "start": "11:00",
+      "end": "14:00",
+      "venueId": "celebration",
+      "tagline": "Sacred vows around the holy fire",
+      "description": "Join us as we take our seven vows together, surrounded by the warmth, prayers, and blessings of everyone we love.",
+      "attire": "Traditional Elegance",
+      "attireNote": "Timeless Indian wedding attire in warm champagne, peach, gold, and heritage hues.",
+      "colors": [
+        { "name": "Champagne", "hex": "#D5BC92" },
+        { "name": "Peach", "hex": "#E7A88C" },
+        { "name": "Maroon", "hex": "#783B42" }
+      ],
+      "illustrationAlt": "Fine-line Indian heritage illustration of a floral wedding mandap and sacred fire"
+    }
+  ],
+  "closing": {
+    "thankYou": "Your presence, prayers, and love will make our celebration truly complete.",
+    "hashtag": "#MansiAndSamarth",
+    "instagramUrl": "https://www.instagram.com/",
+    "instagramLabel": "Follow Our Moments",
+    "invitationFile": "assets/documents/invitation.pdf",
+    "invitationLabel": "Download Invitation PDF"
+  },
+  "assets": {
+    "logo": "assets/logo/logo.png",
+    "hero": "assets/hero/photo.jpg",
+    "couple": "assets/couple/photo.jpg",
+    "date": "assets/date/photo.jpg",
+    "countdown": "assets/countdown/photo.jpg",
+    "story": "assets/story/photo.jpg",
+    "closing": "assets/closing/photo.jpg",
+    "music": "assets/music/track.mp3"
+  },
+  "focalPoints": {
+    "hero": "50% 42%",
+    "heroMobile": "50% 34%",
+    "couple": "50% 24%",
+    "date": "48% 36%",
+    "dateMobile": "50% 40%",
+    "countdown": "50% 50%",
+    "story": "50% 80%",
+    "closing": "42% 38%"
+  },
+  "features": {
+    "opening": true,
+    "music": true,
+    "meetCouple": true,
+    "saveDate": true,
+    "countdown": true,
+    "loveStory": true,
+    "events": true,
+    "dressCodes": true,
+    "venues": true,
+    "calendar": true,
+    "invitationDownload": true,
+    "social": true
+  },
+  "tiers": [
+    {
+      "id": "family",
+      "label": "Immediate Family & Close Friends (All 4 Events)",
+      "token": "k9x4m2p7q3v8",
+      "allowedEvents": ["haldi", "mehendi", "sangeet", "wedding"]
+    },
+    {
+      "id": "friends",
+      "label": "Friends (Sangeet & Wedding)",
+      "token": "r3t8w1q5n6y2",
+      "allowedEvents": ["sangeet", "wedding"],
+      "invitationOverride": "Together with our families, we invite you to join us for the Sangeet and our Wedding Day."
+    },
+    {
+      "id": "wedding-only",
+      "label": "Wedding Day Guests (Wedding Only)",
+      "token": "b7n2v6z9c4h8",
+      "allowedEvents": ["wedding"],
+      "invitationOverride": "Together with our families, we warmly invite you to bless us on our wedding day."
+    }
+  ]
+}

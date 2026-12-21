@@ -1,0 +1,6 @@
+dist/
+INVITE_LINKS.md
+chatgpt_convo.md
+*.zip
+.DS_Store
+Thumbs.db

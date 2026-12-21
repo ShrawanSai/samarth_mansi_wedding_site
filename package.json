@@ -1,0 +1,9 @@
+{
+  "name": "mansi-samarth-wedding-invitation",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mansi & Samarth — Golden Hour bespoke static wedding invitation with isolated per-tier token builds.",
+  "scripts": {
+    "build": "node scripts/build-invites.mjs"
+  }
+}

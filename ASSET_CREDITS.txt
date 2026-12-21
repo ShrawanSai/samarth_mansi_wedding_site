@@ -1,0 +1,15 @@
+MANSI & SAMARTH — local preview media
+These are sample assets, not photos of Mansi and Samarth; replace all stock portraits before sending to guests.
+
+Downloaded photographs (Pexels license: https://www.pexels.com/license/; checked 17 Dec 2026):
+assets/hero/photo.jpg and assets/closing/photo.jpg: Fliqa India, https://www.pexels.com/photo/romantic-couple-embracing-by-a-riverside-at-sunset-32792654/
+assets/couple/photo.jpg: Fliqa India, https://www.pexels.com/photo/elegant-indian-couple-pre-wedding-shoot-by-the-river-32792634/
+assets/story/photo.jpg: Milan Vekariya, https://www.pexels.com/photo/prewedding-couple-photography-27323277/
+assets/date/photo.jpg: https://www.pexels.com/photo/romantic-couple-embracing-by-the-ocean-in-bengaluru-37439323/
+All downloaded assets resized and metadata stripped. Do not imply the photographed people endorse the actual wedding or are the named couple.
+
+assets/events/*/artwork.jpg: original generated matching line-art ceremony assets, created for this preview, not representations of actual decor. Prompt: 2x2 warm ivory Indian heritage fine-line illustrations of turmeric and kalash, henna hands, musical instruments and a wedding mandap with sacred fire. Cropped into four separate replaceable JPG images.
+assets/logo/logo.png: sample typeset M&S mark, NOT the couple's final logo.
+assets/music/track.mp3: original synthesized instrumental sample made for this website, not based on an existing recording or song.
+assets/documents/invitation.pdf: explicitly labeled example PDF generated from sample dates and details.
+assets/fonts/: open fonts Cormorant Garamond, Lora, Noto Serif Gujarati and Devanagari, with accompanying licenses.
