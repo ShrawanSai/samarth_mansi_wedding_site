@@ -8,6 +8,7 @@
   <meta name="referrer" content="no-referrer">
   <title>Mansi &amp; Samarth | Wedding Invitation</title>
 <!-- TOKEN_HEAD_INJECT -->
+  <link rel="icon" type="image/png" href="assets/logo/monogram.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body class="sealed">
@@ -34,7 +35,7 @@
     </div>
   </section>
 
-  <!-- Tactile Stationery Envelope + Peelable Gold Wax Seal Gate -->
+  <!-- Envelope, wax seal and unfolding card -->
   <div id="cover" class="cover" role="dialog" aria-modal="true" aria-label="Wedding invitation envelope" tabindex="-1" hidden>
     <div class="cover-jali" aria-hidden="true"></div>
     <div class="cover-embers" aria-hidden="true"></div>
@@ -45,54 +46,58 @@
       <svg class="corner c-br" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M2 46V12C2 6.5 6.5 2 12 2h34"/><path d="M8 40V16c0-4.4 3.6-8 8-8h24"/><path d="M12 12c4 0 8 4 8 8-4 0-8-4-8-8Z"/><circle cx="15" cy="15" r="1.4" fill="currentColor"/></svg>
     </div>
 
+    <div class="petals" id="petals" aria-hidden="true"></div>
+
     <div class="cover-header">
       <p class="cover-blessing ceremonial" lang="gu">॥ શ્રી ગણેશાય નમઃ ॥</p>
-      <p class="eyebrow">With Love &amp; Blessings</p>
       <span class="cover-stem" aria-hidden="true"></span>
     </div>
 
     <div class="stationery" id="stationery">
       <div class="envelope-shadow" aria-hidden="true"></div>
-      <div class="envelope">
-        <div class="envelope-back" aria-hidden="true">
+      <div class="envelope" id="envelope">
+        <div class="envelope-back env-part" aria-hidden="true">
           <div class="envelope-liner"></div>
         </div>
-        <div class="letter" aria-hidden="true">
-          <div class="letter-border">
-            <img id="letterLogo" alt="">
-            <span class="letter-names" id="letterNames"></span>
-            <span class="letter-tagline">You are cordially invited</span>
+        <div class="envelope-flap env-part" aria-hidden="true">
+          <span class="flap-face flap-out"></span>
+          <span class="flap-face flap-in"></span>
+        </div>
+
+        <!-- Folded card: rises from the envelope, then its lower half swings open -->
+        <div class="card" id="inviteCard" aria-hidden="true">
+          <div class="card-half card-top"><div class="card-art"></div></div>
+          <div class="card-fold">
+            <div class="card-half card-bottom"><div class="card-art"></div></div>
+            <div class="card-cover"><span>You are cordially invited</span></div>
           </div>
         </div>
-        <div class="envelope-left" aria-hidden="true"></div>
-        <div class="envelope-right" aria-hidden="true"></div>
-        <div class="envelope-bottom" aria-hidden="true"></div>
-        <div class="envelope-flap" aria-hidden="true"></div>
 
-        <button type="button" id="waxSeal" class="wax-seal" aria-label="Peel or tap the gold wax seal to open the invitation">
+        <div class="envelope-left env-part" aria-hidden="true"></div>
+        <div class="envelope-right env-part" aria-hidden="true"></div>
+        <div class="envelope-bottom env-part" aria-hidden="true"></div>
+
+        <button type="button" id="waxSeal" class="wax-seal" aria-label="Break the wax seal to open the invitation">
           <span class="seal-halo" aria-hidden="true"></span>
-          <span class="seal-body" aria-hidden="true">
-            <span class="wax-rim"></span>
-            <img id="sealLogo" alt="">
-            <span class="seal-sheen"></span>
-          </span>
+          <span class="seal-wax seal-whole" aria-hidden="true"><img data-monogram alt=""></span>
+          <span class="seal-wax seal-left" aria-hidden="true"><img data-monogram alt=""></span>
+          <span class="seal-wax seal-right" aria-hidden="true"><img data-monogram alt=""></span>
         </button>
       </div>
     </div>
 
     <div class="cover-footer">
       <p class="cover-names" id="coverNames"></p>
-      <p class="cover-hint" id="coverHint">Drag to peel the wax seal</p>
-      <button type="button" class="cover-skip" id="openButton">or tap here to open <span aria-hidden="true">↗</span></button>
+      <button type="button" class="cover-hint" id="openButton">Tap the seal to open</button>
     </div>
+    <p class="cover-skip" aria-hidden="true">Tap to skip</p>
   </div>
 
   <!-- Main Invitation Experience -->
   <div id="experience" inert aria-hidden="true" hidden>
     <header class="topbar" id="topbar">
       <a class="brand" href="#hero" data-jump="hero" aria-label="Back to top">
-        <img id="navLogo" alt="">
-        <span id="navInitials"></span>
+        <img data-monogram alt="">
       </a>
 
       <span id="previewFlag" class="preview-flag" hidden>Sample Preview</span>
@@ -109,15 +114,8 @@
     </header>
 
     <nav class="chapter-menu" id="chapterMenu" aria-label="Invitation chapters" hidden></nav>
-    <nav id="chapterDots" class="chapter-dots" aria-label="Chapter progress"></nav>
 
     <main id="main"></main>
-
-    <div class="chapter-controls" id="chapterControls" aria-label="Chapter navigation">
-      <button type="button" id="prevChapter" aria-label="Previous chapter">↑</button>
-      <span id="chapterStatus" aria-live="polite"></span>
-      <button type="button" id="nextChapter" aria-label="Next chapter">↓</button>
-    </div>
 
     <audio id="music" loop preload="none"></audio>
   </div>

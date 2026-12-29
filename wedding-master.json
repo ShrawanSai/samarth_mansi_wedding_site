@@ -93,83 +93,73 @@
     "bride": "Mansi",
     "groom": "Samarth",
     "initials": "M & S",
-    "brideIntro": "Write a little about Mansi here — her warmth, the little things she loves, and the joy she brings to every room.",
-    "groomIntro": "Write a little about Samarth here — his quirks, his favourite moments, and what makes him unmistakably himself.",
     "invitation": "Together with our families, we invite you to celebrate the start of our forever.",
-    "meetIntro": "Two souls, two worlds, one golden chapter unfolding.",
     "ceremonialHindi": "मंगलमय मिलन",
-    "ceremonialGujarati": "શુભ લગ્ન",
-    "signoff": "With all our love and blessings,",
     "city": "Surat, Gujarat",
     "weddingDate": "2027-02-21",
     "countdownAt": "2027-02-21T11:00:00+05:30",
-    "timezone": "Asia/Kolkata"
+    "timezone": "Asia/Kolkata",
+    "photos": [
+      { "photo": "assets/couple/photo.jpg", "photoPosition": "50% 60%" },
+      { "photo": "assets/couple/photo-left.jpg", "photoPosition": "50% 50%" },
+      { "photo": "assets/couple/photo-right.jpg", "photoPosition": "50% 75%" }
+    ]
   },
   "story": {
     "masthead": "The M & S Chronicle",
     "edition": "Special Wedding Edition",
     "volume": "Vol. I · Est. Forever",
     "headline": "The Beginning of Forever",
-    "subtitle": "From a quiet first hello to a lifetime side by side.",
-    "opening": "Every unforgettable story begins with a single unhurried moment. Replace this opening paragraph with how you first met, the laughter that followed, and the day you both knew this was forever.",
-    "closing": "And now, our favourite chapter begins with you.",
-    "photoCaption": "Two smiles, one promise — captured in timeless monochrome.",
     "milestones": [
       {
         "title": "The First Hello",
-        "date": "Add your date",
-        "text": "Share how your paths first crossed and what made that day memorable.",
+        "date": "",
         "photo": "assets/story/milestone-1.jpg",
         "photoPosition": "50% 82%"
       },
       {
         "title": "The Little Adventures",
-        "date": "Add your date",
-        "text": "A favourite trip, late-night conversation, or shared family tradition.",
+        "date": "",
         "photo": "assets/story/milestone-2.jpg",
-        "photoPosition": "50% 42%"
+        "photoPosition": "50% 50%"
       },
       {
         "title": "The Big Question",
-        "date": "Add your date",
-        "text": "The moment you said yes to building a life together.",
+        "date": "",
         "photo": "assets/story/milestone-3.jpg",
         "photoPosition": "50% 62%"
       }
     ]
   },
+  "gallery": [
+    { "photo": "assets/gallery/photo-1.jpg", "photoPosition": "50% 50%", "alt": "Marigolds and rose petals" },
+    { "photo": "assets/gallery/photo-2.jpg", "photoPosition": "50% 60%", "alt": "Henna-adorned hands with marigold garlands" },
+    { "photo": "assets/gallery/photo-3.jpg", "photoPosition": "50% 50%", "alt": "Candles floating among flower petals" },
+    { "photo": "assets/gallery/photo-4.jpg", "photoPosition": "50% 50%", "alt": "Hands covered in bridal mehendi" }
+  ],
   "venues": [
     {
-      "id": "garden",
-      "name": "The Courtyard Gardens (Sample)",
-      "address": "Surat, Gujarat — replace with your actual daytime venue address.",
-      "notes": "Valet parking available at Gate 2. Please arrive 15 minutes early.",
-      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Surat%2C%20Gujarat%2C%20India",
-      "mapLabel": "Open in Google Maps"
-    },
-    {
-      "id": "celebration",
-      "name": "The Grand Pavilion (Sample)",
-      "address": "Surat, Gujarat — replace with your actual evening & wedding venue address.",
-      "notes": "Dedicated guest entry via the East Lawn. Valet and shuttle assistance at arrival.",
-      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Surat%2C%20Gujarat%2C%20India",
-      "mapLabel": "Open in Google Maps"
+      "id": "laxmi-villa",
+      "name": "Laxmi Villa Party Lawns",
+      "address": "Surat, Gujarat",
+      "mapsUrl": "https://maps.app.goo.gl/d9NEVH8PRAwrxLQT9",
+      "mapLabel": "Open in Google Maps",
+      "qr": "assets/venue/qr.png"
     }
   ],
   "events": [
     {
       "id": "haldi",
+      "photo": "assets/events/haldi/photo.jpg",
+      "photoPosition": "50% 70%",
       "name": "Haldi",
       "ceremonial": "हल्दी",
       "ceremonialLang": "hi",
       "date": "2027-02-20",
       "start": "10:00",
       "end": "12:00",
-      "venueId": "garden",
-      "tagline": "Sunlit blessings & floral showers",
-      "description": "A radiant morning of turmeric, marigold petals, music, and joyous blessings under the open sky.",
+      "venueId": "laxmi-villa",
       "attire": "Shades of Pink",
-      "attireNote": "Festive Indian silhouettes in rose, blush, and joyful pinks.",
       "colors": [
         { "name": "Blush", "hex": "#F4C9C6" },
         { "name": "Rose", "hex": "#E8A2AC" },
@@ -179,17 +169,16 @@
     },
     {
       "id": "mehendi",
+      "photo": "assets/events/mehendi/photo.jpg",
+      "photoPosition": "50% 60%",
       "name": "Mehendi",
       "ceremonial": "मेहंदी",
       "ceremonialLang": "hi",
       "date": "2027-02-20",
       "start": "15:00",
       "end": "17:30",
-      "venueId": "garden",
-      "tagline": "Henna, folk songs & afternoon chai",
-      "description": "A relaxed, colourful afternoon filled with intricate henna art, laughter, and sweet celebrations.",
+      "venueId": "laxmi-villa",
       "attire": "Garden Greens",
-      "attireNote": "Breezy festive wear in sage, olive, emerald, and botanical tones.",
       "colors": [
         { "name": "Sage", "hex": "#A3AE86" },
         { "name": "Olive", "hex": "#6B7744" },
@@ -199,17 +188,16 @@
     },
     {
       "id": "sangeet",
+      "photo": "assets/events/sangeet/photo.jpg",
+      "photoPosition": "40% 60%",
       "name": "Sangeet",
       "ceremonial": "संगीत",
       "ceremonialLang": "hi",
       "date": "2027-02-20",
       "start": "19:30",
       "end": "23:00",
-      "venueId": "celebration",
-      "tagline": "An evening of rhythm & celebration",
-      "description": "A dazzling night of family performances, live melodies, and dancing under warm lantern light.",
+      "venueId": "laxmi-villa",
       "attire": "Evening Glamour",
-      "attireNote": "Sparkling jewel tones and celebratory Indo-western or ethnic evening wear.",
       "colors": [
         { "name": "Ruby", "hex": "#7E3040" },
         { "name": "Sapphire", "hex": "#2C4675" },
@@ -219,17 +207,16 @@
     },
     {
       "id": "wedding",
+      "photo": "assets/events/wedding/photo.jpg",
+      "photoPosition": "45% 50%",
       "name": "The Wedding",
       "ceremonial": "શુભ લગ્ન",
       "ceremonialLang": "gu",
       "date": "2027-02-21",
       "start": "11:00",
       "end": "14:00",
-      "venueId": "celebration",
-      "tagline": "Sacred vows around the holy fire",
-      "description": "Join us as we take our seven vows together, surrounded by the warmth, prayers, and blessings of everyone we love.",
+      "venueId": "laxmi-villa",
       "attire": "Traditional Elegance",
-      "attireNote": "Timeless Indian wedding attire in warm champagne, peach, gold, and heritage hues.",
       "colors": [
         { "name": "Champagne", "hex": "#D5BC92" },
         { "name": "Peach", "hex": "#E7A88C" },
@@ -239,7 +226,6 @@
     }
   ],
   "closing": {
-    "thankYou": "Your presence, prayers, and love will make our celebration truly complete.",
     "hashtag": "#MansiAndSamarth",
     "instagramUrl": "https://www.instagram.com/",
     "instagramLabel": "Follow Our Moments",
@@ -248,23 +234,20 @@
   },
   "assets": {
     "logo": "assets/logo/logo.png",
+    "monogram": "assets/logo/monogram.png",
     "hero": "assets/hero/photo.jpg",
-    "couple": "assets/couple/photo.jpg",
     "date": "assets/date/photo.jpg",
     "countdown": "assets/countdown/photo.jpg",
-    "story": "assets/story/photo.jpg",
     "closing": "assets/closing/photo.jpg",
     "music": "assets/music/track.mp3"
   },
   "focalPoints": {
     "hero": "50% 42%",
     "heroMobile": "50% 34%",
-    "couple": "50% 24%",
     "date": "48% 36%",
     "dateMobile": "50% 40%",
     "countdown": "50% 50%",
-    "story": "50% 80%",
-    "closing": "42% 38%"
+    "closing": "60% 50%"
   },
   "features": {
     "opening": true,

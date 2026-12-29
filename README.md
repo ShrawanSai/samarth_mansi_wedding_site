@@ -33,30 +33,47 @@ A bespoke, mobile-first digital wedding invitation built for **Mansi & Samarth**
 
 ### 1. Edit Content, Colors & Guest Groups (`wedding-master.json`)
 - **Theme Colors:** Edit `theme` in `wedding-master.json` (single source of truth—no hardcoded colors exist in CSS or HTML). Set `photoWarmth: 0` if you want raw untouched photo colors.
-- **Wedding Details:** Update `couple`, `story`, `venues`, `events`, and `closing`.
+- **Wedding Details:** Update `couple`, `story`, `gallery`, `venues`, `events`, and `closing`.
 - **Site Base URL:** Set `site.baseUrl` to your real domain (e.g. `https://mansiandsamarth.com`) so WhatsApp preview images load properly.
 - **Guest Groups (`tiers`):** Add/edit groups and list which `allowedEvents` each group sees. Use random 8+ character strings for `token`.
 - **Go-Live Flag:** Once sample details & photos are replaced, set `"previewMode": false`.
 
-### 2. Swap Photos, Logo, Music & Invitation PDF (Zero Code Changes)
+### 2. Swap Photos, Logo, QR, Music & Invitation PDF (Zero Code Changes)
 Replace any file in `src/assets/` keeping the **exact same filename and extension**, then re-run the build:
 
 ```
 src/assets/
-├── logo/logo.png                 # Mansi & Samarth's monogram logo
-├── hero/photo.jpg                # Full-screen hero photograph
-├── couple/photo.jpg              # Meet the Couple portrait
+├── logo/logo.png                 # Full logo with names (opening card, closing, private gate)
+├── logo/monogram.png             # Monogram only (wax seal, hero, top bar, browser tab)
+├── hero/photo.jpg                # Opening photograph
+├── couple/photo.jpg              # Meet the Couple: centre arch
+├── couple/photo-left.jpg         #   left arch
+├── couple/photo-right.jpg        #   right arch
 ├── date/photo.jpg                # Save the Date photo
-├── story/photo.jpg               # Newspaper story photo
+├── countdown/photo.jpg           # Behind the countdown
+├── story/milestone-1.jpg … -3    # Newspaper photos
+├── gallery/photo-1.jpg … -4      # Edge-to-edge photo band above the celebrations
+├── events/<event>/photo.jpg      # Large photo for haldi, mehendi, sangeet, wedding
+├── events/<event>/artwork.jpg    # Small line illustration for each event
+├── venue/qr.png                  # Venue QR code
 ├── closing/photo.jpg             # Closing background photo
-├── events/
-│   ├── haldi/artwork.jpg         # Fine-line heritage illustration
-│   ├── mehendi/artwork.jpg
-│   ├── sangeet/artwork.jpg
-│   └── wedding/artwork.jpg
 ├── music/track.mp3               # Instrumental background music
 └── documents/invitation.pdf      # Downloadable wedding card PDF
 ```
+
+If a photo is cropped badly, adjust its `photoPosition` in `wedding-master.json` (`"50% 20%"` keeps more of the top, `"50% 80%"` more of the bottom). To add or remove photos in the band or the newspaper, add or remove entries under `gallery` or `story.milestones`.
+
+If the venue changes, update both `venue/qr.png` and that venue's `mapsUrl`: the picture and the button are separate.
+
+### 3. Editing Straight from GitHub (No Computer Setup)
+With write access to this repository:
+- **Text, dates, times:** open `wedding-master.json` → pencil icon → edit between the quotes → **Commit changes**.
+- **Photos:** open the photo's folder under `src/assets/` → **Add file → Upload files** → drop in a file with the same name → **Commit changes**.
+
+Every commit to `main` rebuilds and publishes the live site within a couple of minutes. If a typo breaks `wedding-master.json`, the build fails under the **Actions** tab and the previous version stays live.
+
+### 4. Opening Animation Speed
+Change `--open-pace` in `src/style.css` (`1` is about 8 seconds, `1.3` is slower, `0.8` is quicker).
 
 *(Tip: You can also give different guest tiers different PDFs by adding `"invitationFile": "assets/documents/wedding-only.pdf"` to a tier in `wedding-master.json`!)*
 
@@ -84,4 +101,4 @@ Change that group's `token` in `wedding-master.json`, rebuild, and push—the ol
 The frontend is already decoupled from the data source: `src/app.js` loads a single `WeddingInvitePayload` JSON object via `fetch("data/<token>.json")`.
 If Samarth later wants an in-browser `/admin` editor, live RSVP, or moderated Guestbook, we only need to:
 1. Swap that `fetch` URL to `/api/invite/<token>` (backed by SQLite/Turso on Vercel or Firestore on Firebase).
-2. Add the lean `/admin` tabs—keeping the entire Golden Hour design, envelope reveal, hybrid scroll, and assets intact.
+2. Add the lean `/admin` tabs—keeping the entire Golden Hour design, envelope reveal, and assets intact.

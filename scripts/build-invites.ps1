@@ -144,6 +144,7 @@ foreach ($tier in $Master.tiers) {
     access       = $Master.access
     couple      = $CoupleCopy
     story       = $Master.story
+    gallery     = @($Master.gallery | Where-Object { $_ })
     venues      = $FilteredVenues
     events      = $FilteredEvents
     closing     = $ClosingCopy

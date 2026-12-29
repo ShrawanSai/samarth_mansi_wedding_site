@@ -70,6 +70,8 @@
     const gate = $("accessGate");
     if (shell?.assets?.logo) {
       $("gateLogo").src = shell.assets.logo;
+      $("gateLogo").alt = shell.couple ? `${shell.couple.bride} & ${shell.couple.groom}` : "";
+      $("gateEyebrow").hidden = true;
     } else {
       $("gateLogo").hidden = true;
     }
@@ -148,7 +150,7 @@
       `DTEND:${toUtcIcs(end)}`,
       `SUMMARY:${icsEscape((previewMode ? "SAMPLE — " : "") + evt.name + " | " + coupleName)}`,
       `LOCATION:${icsEscape(venue ? `${venue.name}, ${venue.address}` : "")}`,
-      `DESCRIPTION:${icsEscape(evt.description)}`,
+      `DESCRIPTION:${icsEscape(evt.attire ? "Dress code: " + evt.attire : "")}`,
       "END:VEVENT",
       "END:VCALENDAR",
       "",
@@ -188,10 +190,8 @@
     const presetLabel = D.themePresets?.[styleKey]?.label || "";
     document.title = `${coupleName} | Wedding Invitation`;
     $("coverNames").textContent = coupleName;
-    $("letterNames").textContent = coupleName;
-    $("navInitials").textContent = D.couple.initials || coupleName;
-    ["sealLogo", "letterLogo", "navLogo"].forEach((id) => {
-      $(id).src = D.assets.logo;
+    document.querySelectorAll("[data-monogram]").forEach((img) => {
+      img.src = D.assets.monogram;
     });
     if (D.previewMode) {
       $("previewFlag").textContent = presetLabel || "Sample Preview";
@@ -207,6 +207,10 @@
     const day = formatDate(D.couple.weddingDate, { day: "numeric" });
     const month = formatDate(D.couple.weddingDate, { month: "long" });
     const year = formatDate(D.couple.weddingDate, { year: "numeric" });
+    // The unfolding card is two halves showing the same artwork, split at the fold
+    document.querySelectorAll(".card-art").forEach((el) => {
+      el.innerHTML = `<img src="${asset("logo")}" alt=""><span>${esc(weddingDateFull)}</span>`;
+    });
 
     const ornament = `
       <div class="ornament heritage-ornament" aria-hidden="true">
@@ -230,16 +234,8 @@
         <svg class="fc fc-br" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M2 38V10C2 5.6 5.6 2 10 2h28"/><path d="M8 32V14c0-3.3 2.7-6 6-6h18"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>
       </span>`;
 
-    const archCrown = `
-      <svg class="arch-crown" viewBox="0 0 120 26" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true">
-        <path d="M6 22C28 22 44 15 60 3c16 12 32 19 54 19"/>
-        <path d="M60 3c-2.5 5-4 8-4 11a4 4 0 0 0 8 0c0-3-1.5-6-4-11Z"/>
-        <circle cx="38" cy="17" r="1.4" fill="currentColor"/>
-        <circle cx="82" cy="17" r="1.4" fill="currentColor"/>
-      </svg>`;
-
     const chapter = (id, label, body, cls = "") =>
-      `<section id="${id}" class="snap-chapter ${cls}" data-chapter="${esc(label)}" tabindex="-1">${body}</section>`;
+      `<section id="${id}" class="chapter ${cls}" data-chapter="${esc(label)}" tabindex="-1">${body}</section>`;
 
     let html = "";
 
@@ -251,7 +247,7 @@
        <div class="hero-jali" aria-hidden="true"></div>
        <div class="hero-shell">
          <div class="hero-copy">
-           ${archCrown}
+           <img class="hero-monogram" src="${asset("monogram")}" alt="">
            <p class="eyebrow">The Wedding Of</p>
            <h1><span>${esc(D.couple.bride)}</span> <span class="amp">&amp;</span> <span>${esc(D.couple.groom)}</span></h1>
            <div class="hero-rule" aria-hidden="true"></div>
@@ -267,35 +263,30 @@
       "hero dark-chapter"
     );
 
-    // Chapter 2: Split Editorial — Meet the Couple (Ivory in A, Royal Wine Velvet in B)
+    const slot = (item, alt) =>
+      `<img src="${esc(item.photo)}" alt="${esc(item.alt || alt)}" class="photo-grade" loading="lazy" decoding="async" style="object-position:${esc(item.photoPosition || "50% 50%")}">`;
+
+    // Chapter 2: Meet the Couple — three portrait arches (Ivory in A, Royal Wine Velvet in B)
     if (isOn("meetCouple")) {
-      const meetThemeCls = styleKey === "b" ? "dark-chapter meet" : "paper-chapter meet";
+      const [mainPhoto, ...sidePhotos] = D.couple.photos || [];
+      const arch = (item, cls) =>
+        item ? `<figure class="arch ${cls} reveal"><div class="arch-inner">${slot(item, coupleName)}</div></figure>` : "";
       html += chapter(
         "meet",
         "Meet the Couple",
         `<div class="section-jali" aria-hidden="true"></div>
-         <div class="meet-inner chapter-inner">
-           <figure class="meet-arch-frame">
-             <div class="meet-arch-inner">${photo("couple", `${coupleName} editorial portrait`)}</div>
-           </figure>
-           <div class="meet-copy">
-             <p class="eyebrow">The Bride &amp; The Groom</p>
+         <div class="chapter-inner">
+           <div class="section-heading reveal">
              <h2>Meet the Couple</h2>
              ${ornament}
-             <p class="meet-intro">${esc(D.couple.meetIntro)}</p>
-             <div class="person-grid">
-               <div class="person">
-                 <h3>${esc(D.couple.bride)}</h3>
-                 <p>${esc(D.couple.brideIntro)}</p>
-               </div>
-               <div class="person">
-                 <h3>${esc(D.couple.groom)}</h3>
-                 <p>${esc(D.couple.groomIntro)}</p>
-               </div>
-             </div>
+           </div>
+           <div class="arch-trio">
+             ${arch(sidePhotos[0], "arch-side")}
+             ${arch(mainPhoto, "arch-main")}
+             ${arch(sidePhotos[1], "arch-side")}
            </div>
          </div>`,
-        meetThemeCls
+        styleKey === "b" ? "dark-chapter meet" : "paper-chapter meet"
       );
     }
 
@@ -325,7 +316,7 @@
       );
     }
 
-    // Chapter 4: Twilight Live Countdown
+    // Chapter 4: Live Countdown over a full-bleed photograph
     if (isOn("countdown")) {
       const countdownBg = D.assets?.countdown
         ? `<div class="countdown-bg">${photo("countdown", "", false, "")}</div><div class="countdown-shade" aria-hidden="true"></div>`
@@ -335,136 +326,96 @@
         "Countdown",
         `${countdownBg}
          <div class="countdown-frame" aria-hidden="true">${cornerSvgs}</div>
-         <div class="dust-layer" aria-hidden="true"></div>
-         <div class="countdown-inner chapter-inner">
-           <p class="eyebrow">Counting Every Moment</p>
-           <h2>Until We Say<br><i>Forever.</i></h2>
-           <div class="clock" id="clock" role="timer" aria-label="Wedding countdown">
-             <div class="clock-unit"><strong id="days">00</strong><span>Days</span></div>
-             <div class="clock-unit"><strong id="hours">00</strong><span>Hours</span></div>
-             <div class="clock-unit"><strong id="mins">00</strong><span>Minutes</span></div>
-             <div class="clock-unit"><strong id="secs">00</strong><span>Seconds</span></div>
+         <div class="countdown-inner">
+           <h2 class="reveal">Until We Say <i>Forever</i></h2>
+           <div>
+             <div class="clock" id="clock" role="timer" aria-label="Wedding countdown">
+               <div class="clock-unit"><strong id="days">00</strong><span>Days</span></div>
+               <div class="clock-unit"><strong id="hours">00</strong><span>Hours</span></div>
+               <div class="clock-unit"><strong id="mins">00</strong><span>Minutes</span></div>
+               <div class="clock-unit"><strong id="secs">00</strong><span>Seconds</span></div>
+             </div>
+             <p class="countdown-message" id="countdownMessage" hidden></p>
            </div>
-           <p class="countdown-message" id="countdownMessage">Every quiet day brings our celebration closer.</p>
-           ${ornament}
          </div>`,
         "countdown dark-chapter"
       );
     }
 
-    // Chapter 5: The M & S Chronicle — Authentic Broadsheet Newspaper Story & Timeline
+    // Chapter 5: The M & S Chronicle — picture-led newspaper front page
     if (isOn("loveStory") && D.story) {
       html += chapter(
         "story",
         "Our Story",
-        `<article class="newspaper chapter-inner">
+        `<article class="newspaper chapter-inner reveal">
            <div class="paper-meta">
-             <span>${esc(D.story.volume || "Vol. I · No. 1")}</span>
+             <span>${esc(D.story.volume)}</span>
              <span>${esc(D.story.edition)}</span>
              <span>${esc(weddingDateFull)}</span>
            </div>
            <h2 class="masthead">${esc(D.story.masthead)}</h2>
            <div class="double-rule" aria-hidden="true"></div>
-           <header class="article-banner">
-             <span class="article-kicker">Exclusive Feature · ${esc(D.couple.city)}</span>
-             <h3>${esc(D.story.headline)}</h3>
-             <p class="article-subtitle">${esc(D.story.subtitle)}</p>
-           </header>
-           <div class="article-grid">
-             <div class="article-copy">
-               <p class="article-byline">By ${esc(D.couple.bride)} &amp; ${esc(D.couple.groom)}</p>
-               <p class="article-opening">${esc(D.story.opening)}</p>
-             </div>
-             <figure class="story-photo">
-               ${photo("story", `${coupleName} black and white portrait`, false, "")}
-               <figcaption><span>Fig. 1 —</span> ${esc(D.story.photoCaption)}</figcaption>
-             </figure>
-           </div>
-           <div class="timeline-heading"><span>Chronicle of Moments</span></div>
-           <div class="timeline">
+           <h3 class="story-headline">${esc(D.story.headline)}</h3>
+           <div class="story-shots">
              ${(D.story.milestones || [])
                .map(
-                 (m, idx) => `
-               <div class="milestone ${m.photo ? "has-thumb" : ""}">
-                 ${
-                   m.photo
-                     ? `<div class="milestone-thumb"><img src="${esc(m.photo)}" alt="${esc(m.title)}" loading="lazy" decoding="async" style="object-position:${esc(m.photoPosition || "50% 50%")}"></div>`
-                     : ""
-                 }
-                 <div class="milestone-body">
-                   <span class="milestone-date">No. 0${idx + 1} · ${esc(m.date)}</span>
-                   <h4>${esc(m.title)}</h4>
-                   <p>${esc(m.text)}</p>
-                 </div>
-               </div>`
+                 (m) => `
+               <figure class="story-shot">
+                 <div class="story-frame">${slot(m, m.title)}</div>
+                 <figcaption>${esc(m.title)}${m.date ? `<small>${esc(m.date)}</small>` : ""}</figcaption>
+               </figure>`
                )
                .join("")}
            </div>
-           <p class="article-footer">— ${esc(D.story.closing)} —</p>
          </article>`,
         styleKey === "b" ? "dark-chapter story" : "paper-chapter story"
       );
     }
 
-    // Free-scrolling flow begins here
+    // Celebrations, venue & closing
     const events = D.events || [];
     const venues = D.venues || [];
     const isSingleEvent = events.length === 1;
 
     html += `<div class="regular-flow" id="celebrations" tabindex="-1">`;
 
-    if (isOn("events") && events.length > 0) {
-      const headingEyebrow = isSingleEvent ? "The Wedding Ceremony" : "Let the Festivities Begin";
-      const headingTitle = isSingleEvent ? "The Celebration" : "The Celebrations";
-      const headingSub = isSingleEvent
-        ? "All the details for our wedding day, including attire inspiration and venue directions."
-        : "Every ceremony you are invited to celebrate with us, along with attire palettes and timings.";
+    if (D.gallery?.length) {
+      html += `
+        <div class="photo-band">
+          ${D.gallery.map((g) => `<div class="photo-tile reveal">${slot(g, "")}</div>`).join("")}
+        </div>`;
+    }
 
+    if (isOn("events") && events.length > 0) {
       html += `
         <section class="section-wrap">
           <div class="section-heading reveal">
-            <p class="eyebrow">${headingEyebrow}</p>
-            <h2>${headingTitle}</h2>
+            <h2>${isSingleEvent ? "The Celebration" : "The Celebrations"}</h2>
             ${ornament}
-            <p>${headingSub}</p>
           </div>
-          <div class="event-list ${isSingleEvent ? "single-event" : ""}">
+          <div class="event-list">
             ${events
               .map((evt) => {
                 const v = venueFor(evt.venueId);
                 const mapHref = safeHref(v?.mapsUrl);
-                const artPath = esc(evt.illustration || `assets/events/${evt.id}/artwork.jpg`);
                 const langAttr = evt.ceremonialLang ? ` lang="${esc(evt.ceremonialLang)}"` : "";
                 return `
                   <article class="event-card mood-${esc(evt.id)} reveal" id="event-${esc(evt.id)}">
-                    ${cornerSvgs}
-                    <div class="event-art">
-                      <img src="${artPath}" alt="${esc(evt.illustrationAlt || `${evt.name} illustration`)}" loading="lazy" decoding="async">
-                    </div>
+                    <div class="event-photo">${slot(evt, evt.name)}</div>
                     <div class="event-copy">
-                      <span class="event-date-pill">${esc(formatDate(evt.date, { weekday: "long", day: "numeric", month: "long", year: "numeric" }))}</span>
-                      <div class="event-title-row">
-                        <h3>${esc(evt.name)}</h3>
-                        ${evt.ceremonial ? `<span class="ceremonial event-ceremonial"${langAttr}>${esc(evt.ceremonial)}</span>` : ""}
+                      ${cornerSvgs}
+                      <div class="event-art">
+                        <img src="assets/events/${esc(evt.id)}/artwork.jpg" alt="${esc(evt.illustrationAlt || "")}" loading="lazy" decoding="async">
                       </div>
-                      ${evt.tagline ? `<p class="event-tagline">${esc(evt.tagline)}</p>` : ""}
-                      <p class="event-time">${esc(formatTime(evt.start))}${evt.end ? " – " + esc(formatTime(evt.end)) : ""} IST</p>
-                      <p class="event-desc">${esc(evt.description)}</p>
-                      ${
-                        v
-                          ? `<div class="event-venue">
-                               <strong>${esc(v.name)}</strong>
-                               ${mapHref ? `<a href="${mapHref}" target="_blank" rel="noopener noreferrer">${esc(v.mapLabel || "Directions")} ↗</a>` : ""}
-                             </div>`
-                          : ""
-                      }
+                      <h3>${esc(evt.name)}</h3>
+                      ${evt.ceremonial ? `<p class="ceremonial event-ceremonial"${langAttr}>${esc(evt.ceremonial)}</p>` : ""}
+                      <p class="event-date">${esc(formatDate(evt.date, { weekday: "long", day: "numeric", month: "long" }))}</p>
+                      <p class="event-time">${esc(formatTime(evt.start))}${evt.end ? " – " + esc(formatTime(evt.end)) : ""}</p>
                       ${
                         isOn("dressCodes") && evt.attire
                           ? `<div class="attire">
-                               <div class="attire-head">
-                                 <span class="eyebrow">Dress Code</span>
-                                 <strong>${esc(evt.attire)}</strong>
-                               </div>
+                               <span class="attire-label">Dress Code</span>
+                               <strong>${esc(evt.attire)}</strong>
                                <div class="swatches">
                                  ${(evt.colors || [])
                                    .map(
@@ -476,15 +427,13 @@
                                    )
                                    .join("")}
                                </div>
-                               ${evt.attireNote ? `<p class="attire-note">${esc(evt.attireNote)}</p>` : ""}
                              </div>`
                           : ""
                       }
-                      ${
-                        isOn("calendar")
-                          ? `<button type="button" class="text-link calendar-button" data-calendar="${esc(evt.id)}">Add to Calendar <span aria-hidden="true">↗</span></button>`
-                          : ""
-                      }
+                      <div class="event-links">
+                        ${mapHref ? `<a class="text-link" href="${mapHref}" target="_blank" rel="noopener noreferrer">Directions <span aria-hidden="true">↗</span></a>` : ""}
+                        ${isOn("calendar") ? `<button type="button" class="text-link" data-calendar="${esc(evt.id)}">Add to Calendar</button>` : ""}
+                      </div>
                     </div>
                   </article>`;
               })
@@ -494,25 +443,32 @@
     }
 
     if (isOn("venues") && venues.length > 0) {
-      const pinSvg = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>`;
       html += `
         <section id="venues" class="venues-section section-wrap">
           <div class="section-heading reveal">
-            <p class="eyebrow">Find Your Way</p>
-            <h2>Getting There</h2>
+            <h2>${venues.length === 1 ? "The Venue" : "The Venues"}</h2>
             ${ornament}
           </div>
           <div class="venue-grid ${venues.length === 1 ? "single-venue" : ""}">
             ${venues
               .map((v) => {
                 const mapHref = safeHref(v.mapsUrl);
+                const qr = v.qr ? `<img src="${esc(v.qr)}" alt="QR code with directions to ${esc(v.name)}" loading="lazy" decoding="async">` : "";
                 return `
                   <article class="venue-card reveal">
-                    <div class="venue-pin">${pinSvg}</div>
-                    <h3>${esc(v.name)}</h3>
-                    <p class="venue-address">${esc(v.address)}</p>
-                    ${v.notes ? `<p class="venue-notes">${esc(v.notes)}</p>` : ""}
-                    ${mapHref ? `<a class="btn btn-dark" href="${mapHref}" target="_blank" rel="noopener noreferrer">${esc(v.mapLabel || "Open Google Maps")} ↗</a>` : ""}
+                    ${
+                      qr
+                        ? mapHref
+                          ? `<a class="venue-qr" href="${mapHref}" target="_blank" rel="noopener noreferrer">${qr}</a>`
+                          : `<div class="venue-qr">${qr}</div>`
+                        : ""
+                    }
+                    <div class="venue-copy">
+                      <h3>${esc(v.name)}</h3>
+                      <p class="venue-address">${esc(v.address)}</p>
+                      ${qr ? '<p class="venue-scan">Scan or tap the code for directions</p>' : ""}
+                      ${mapHref ? `<a class="btn btn-dark" href="${mapHref}" target="_blank" rel="noopener noreferrer">${esc(v.mapLabel || "Open in Google Maps")} ↗</a>` : ""}
+                    </div>
                   </article>`;
               })
               .join("")}
@@ -524,15 +480,11 @@
     const instaHref = safeHref(D.closing?.instagramUrl);
     html += `
       <section class="closing dark-chapter" id="closing">
-        <div class="closing-photo">${photo("closing", `${coupleName} closing portrait`)}</div>
+        <div class="closing-photo">${photo("closing", "", false, "")}</div>
         <div class="closing-shade" aria-hidden="true"></div>
         <div class="closing-copy reveal">
-          <img class="closing-logo" src="${asset("logo")}" alt="${esc(coupleName)} monogram">
-          ${D.couple.ceremonialGujarati ? `<p class="ceremonial" lang="gu">${esc(D.couple.ceremonialGujarati)}</p>` : ""}
-          <h2>See You at<br>the Wedding.</h2>
-          <p class="closing-thank">${esc(D.closing?.thankYou)}</p>
-          ${D.couple.signoff ? `<p class="closing-signoff">${esc(D.couple.signoff)}</p>` : ""}
-          <p class="closing-names">${esc(coupleName)}</p>
+          <img class="closing-logo" src="${asset("logo")}" alt="${esc(coupleName)}">
+          <h2>See You at the Wedding</h2>
           <div class="closing-actions">
             ${
               isOn("invitationDownload") && D.closing?.invitationFile
@@ -562,7 +514,7 @@
     initAudio(D);
     initEnvelope(D);
     initCountdown(D);
-    initHybridScroll(D, coupleName);
+    initNavigation(D, coupleName);
     initReveals();
     initHashtagCopy();
   }
@@ -595,19 +547,47 @@
     music.addEventListener("pause", update);
   }
 
+  // Drifting marigold & rose petals while the invitation opens
+  function scatterPetals() {
+    const rand = (min, max) => min + Math.random() * (max - min);
+    $("petals").innerHTML = Array.from({ length: 28 }, (_, i) => {
+      const style = [
+        `left:${rand(-4, 100).toFixed(1)}%`,
+        `--size:${rand(9, 20).toFixed(0)}px`,
+        `--sway:${rand(-70, 70).toFixed(0)}px`,
+        `--spin:${rand(220, 640).toFixed(0)}deg`,
+        `animation-duration:${rand(5, 9).toFixed(2)}s`,
+        `animation-delay:${rand(0.4, 5).toFixed(2)}s`,
+      ].join(";");
+      return `<i class="petal petal-${i % 3}" style="${style}"></i>`;
+    }).join("");
+  }
+
+  // The opening sequence itself lives in style.css ("Opening sequence");
+  // change --open-pace there to make the whole thing slower or faster.
   function initEnvelope(D) {
     const cover = $("cover");
     const experience = $("experience");
-    const seal = $("waxSeal");
-    const openBtn = $("openButton");
-    const hint = $("coverHint");
+    let openedAt = 0;
+    let finished = false;
 
-    if (D.features?.opening === false) {
+    const reveal = () => {
+      document.body.classList.remove("sealed");
+      document.body.classList.add("hero-enter");
+    };
+
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      reveal();
       cover.hidden = true;
       experience.inert = false;
       experience.removeAttribute("aria-hidden");
-      document.body.classList.remove("sealed");
-      window.__INVITE_OPENED__ = true;
+      $("hero")?.focus({ preventScroll: true });
+    };
+
+    if (D.features?.opening === false) {
+      finish();
       return;
     }
 
@@ -615,88 +595,54 @@
     document.body.classList.add("sealed");
     cover.focus({ preventScroll: true });
 
-    let opened = false;
-    let drag = null;
+    const open = () => {
+      if (openedAt) return;
+      openedAt = performance.now();
+      window.scrollTo(0, 0);
+      if (prefersReduced()) {
+        finish();
+        return;
+      }
 
-    const triggerOpen = () => {
-      if (opened) return;
-      opened = true;
-      window.__INVITE_OPENED__ = true;
-      seal.style.transform = "";
-      seal.disabled = true;
-      openBtn.disabled = true;
+      // Work out where the unfolded card must travel to sit centred and fit the screen
+      const card = $("inviteCard");
+      const rest = card.getBoundingClientRect();
+      const rise = rest.height * 0.9;
+      const envelopeBottom = $("envelope").getBoundingClientRect().bottom;
+      // Slide the envelope down first if the raised card would leave the top of the screen
+      const room = Math.max(0, Math.min(rise + 24 - rest.top, window.innerHeight - envelopeBottom - 20));
+      $("stationery").style.setProperty("--room", `${room.toFixed(1)}px`);
+      const scale = Math.min((window.innerHeight * 0.86) / (rest.height * 2), (window.innerWidth * 0.9) / rest.width, 1.2);
+      card.style.setProperty("--card-rise", `${-rise}px`);
+      card.style.setProperty("--card-scale", scale.toFixed(3));
+      card.style.setProperty("--card-dy", `${(window.innerHeight / 2 - rest.bottom - room + rise * scale).toFixed(1)}px`);
+
+      scatterPetals();
       cover.classList.add("opening");
-      document.body.classList.remove("sealed");
-
-      const delay = prefersReduced() ? 20 : 1380;
-      setTimeout(() => {
-        cover.hidden = true;
-        experience.inert = false;
-        experience.removeAttribute("aria-hidden");
-        window.scrollTo(0, 0);
-        $("hero")?.focus({ preventScroll: true });
-        window.dispatchEvent(new Event("invite-opened"));
-      }, delay);
     };
 
-    seal.addEventListener("pointerdown", (ev) => {
-      if (ev.button !== 0 || opened) return;
-      ev.preventDefault();
-      drag = { x: ev.clientX, y: ev.clientY, maxDist: 0 };
-      seal.setPointerCapture(ev.pointerId);
+    cover.addEventListener("animationstart", (ev) => {
+      if (ev.animationName === "cover-dissolve") reveal();
+    });
+    cover.addEventListener("animationend", (ev) => {
+      if (ev.animationName === "cover-dissolve") finish();
     });
 
-    seal.addEventListener("pointermove", (ev) => {
-      if (!drag || opened) return;
-      const dx = ev.clientX - drag.x;
-      const dy = ev.clientY - drag.y;
-      const dist = Math.hypot(dx, dy);
-      drag.maxDist = Math.max(drag.maxDist, dist);
-
-      const tilt = Math.max(-24, Math.min(24, dx * 0.22));
-      const lift = Math.min(1.12, 1 + dist / 260);
-      const peelY = Math.min(34, dist * 0.35);
-      seal.style.transform = `translate(calc(-50% + ${dx * 0.72}px), calc(-50% + ${dy * 0.72}px)) rotate(${tilt}deg) rotateY(${peelY}deg) scale(${lift})`;
-
-      if (dist > 34) {
-        hint.textContent = "Release to unseal";
-      }
-      if (dist > 76) {
-        drag = null;
-        triggerOpen();
-      }
+    $("stationery").addEventListener("click", open);
+    $("openButton").addEventListener("click", open);
+    // Once it is playing, a tap anywhere jumps straight to the invitation
+    cover.addEventListener("click", () => {
+      if (openedAt && performance.now() - openedAt > 700) finish();
     });
-
-    seal.addEventListener("pointerup", () => {
-      if (!drag) return;
-      const dist = drag.maxDist;
-      drag = null;
-      seal.style.transform = "";
-      // Both intentional peel (>22px) and direct click/tap (<12px) open cleanly
-      if (dist >= 22 || dist <= 12) {
-        triggerOpen();
-      } else {
-        hint.textContent = "Drag a little further or tap to open";
-      }
-    });
-
-    seal.addEventListener("pointercancel", () => {
-      drag = null;
-      seal.style.transform = "";
-    });
-
-    seal.addEventListener("keydown", (ev) => {
-      if (ev.key === "Enter" || ev.key === " ") {
-        ev.preventDefault();
-        triggerOpen();
-      }
-    });
-    openBtn.addEventListener("click", triggerOpen);
   }
 
   function initCountdown(D) {
     if (!$("clock")) return;
     const targetMs = new Date(D.couple.countdownAt).getTime();
+    const showMessage = (text) => {
+      $("countdownMessage").textContent = text;
+      $("countdownMessage").hidden = false;
+    };
 
     const tick = () => {
       const delta = targetMs - Date.now();
@@ -712,9 +658,9 @@
         if (el) el.textContent = String(v).padStart(2, "0");
       });
       if (!Number.isFinite(delta)) {
-        $("countdownMessage").textContent = "Wedding date to be announced soon.";
+        showMessage("Wedding date to be announced soon.");
       } else if (delta <= 0) {
-        $("countdownMessage").textContent = "The day has arrived — let the celebrations begin!";
+        showMessage("The day has arrived — let the celebrations begin!");
       }
     };
 
@@ -722,213 +668,44 @@
     setInterval(tick, 1000);
   }
 
-  function initHybridScroll(D, coupleName) {
-    const chapters = [...document.querySelectorAll(".snap-chapter")];
-    const freeStart = $("celebrations");
-    let locked = false;
-    let lockUntil = 0;
-    let wheelCooldown = 0;
-    let rafId = 0;
-    let touch = null;
+  // Plain native scrolling: this only drives the menu, jump links and topbar contrast
+  function initNavigation(D, coupleName) {
+    const chapters = [...document.querySelectorAll(".chapter")];
+    const darkAreas = [
+      ...document.querySelectorAll(
+        document.documentElement.dataset.design === "b" ? ".dark-chapter, .regular-flow" : ".dark-chapter"
+      ),
+    ];
 
-    const topOf = (el) => el.getBoundingClientRect().top + window.scrollY;
-    const freeTop = () => topOf(freeStart);
-    const inSnappedZone = () => window.scrollY < freeTop() - 4;
+    const goTo = (el) =>
+      el?.scrollIntoView({ behavior: prefersReduced() ? "auto" : "smooth", block: "start" });
 
-    const currentIdx = () => {
-      let idx = 0;
-      const threshold = Math.min(160, window.innerHeight * 0.28);
-      for (let i = 0; i < chapters.length; i++) {
-        if (topOf(chapters[i]) <= window.scrollY + threshold) idx = i;
-      }
-      return idx;
-    };
-
-    const isInteractiveTarget = (el) =>
-      Boolean(el?.closest?.("button, a, input, textarea, select, [contenteditable=true], #chapterMenu"));
-
-    const updateUI = () => {
-      const idx = currentIdx();
-      const snapped = inSnappedZone();
-      $("chapterControls").hidden = !snapped;
-      $("chapterDots").hidden = !snapped;
-      $("prevChapter").disabled = idx === 0;
-      $("chapterStatus").textContent = `${idx + 1} / ${chapters.length}`;
-
-      [...$("chapterDots").children].forEach((dot, i) => {
-        dot.classList.toggle("active", i === idx);
-        dot.setAttribute("aria-current", i === idx ? "true" : "false");
+    let ticking = false;
+    const updateTopbar = () => {
+      ticking = false;
+      const onDark = darkAreas.some((el) => {
+        const r = el.getBoundingClientRect();
+        return r.top <= 36 && r.bottom > 36;
       });
-
-      const closingEl = $("closing");
-      const onClosingDark =
-        !snapped &&
-        closingEl &&
-        closingEl.getBoundingClientRect().top <= 54 &&
-        closingEl.getBoundingClientRect().bottom > 54;
-
-      const isPalaceFreeDark = !snapped && document.documentElement.dataset.design === "b";
-      const onDark =
-        (snapped && chapters[idx]?.classList.contains("dark-chapter")) ||
-        Boolean(onClosingDark) ||
-        isPalaceFreeDark;
       document.body.classList.toggle("on-dark", onDark);
     };
-
-    const goTo = (targetEl) => {
-      if (!targetEl) return;
-      locked = true;
-      const duration = prefersReduced() ? 15 : 680;
-      lockUntil = performance.now() + duration;
-      window.scrollTo({
-        top: topOf(targetEl),
-        behavior: prefersReduced() ? "instant" : "smooth",
-      });
-      setTimeout(() => {
-        locked = false;
-        updateUI();
-      }, duration + 20);
+    const queueUpdate = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(updateTopbar);
     };
+    window.addEventListener("scroll", queueUpdate, { passive: true });
+    window.addEventListener("resize", queueUpdate, { passive: true });
+    updateTopbar();
 
-    const nextDestination = (dir) => {
-      const y = window.scrollY;
-      // Smoothly re-enter snapped chapters when scrolling upward at the top of the free section
-      if (dir < 0 && y >= freeTop() - 4 && y <= freeTop() + 18) {
-        return chapters[chapters.length - 1];
-      }
-      if (!inSnappedZone()) return null;
-
-      const i = currentIdx();
-      const ch = chapters[i];
-      const chTop = topOf(ch);
-      const chBottom = chTop + ch.offsetHeight;
-
-      // Never clip or trap if a chapter is taller than a small phone viewport
-      if (dir > 0 && y + window.innerHeight < chBottom - 14 && ch.offsetHeight > window.innerHeight + 36) {
-        return null;
-      }
-      if (dir < 0 && y > chTop + 14 && ch.offsetHeight > window.innerHeight + 36) {
-        return null;
-      }
-      return dir > 0 ? chapters[i + 1] || freeStart : chapters[i - 1] || null;
-    };
-
-    window.addEventListener(
-      "wheel",
-      (ev) => {
-        if (!window.__INVITE_OPENED__ || ev.ctrlKey || Math.abs(ev.deltaX) > Math.abs(ev.deltaY) || isInteractiveTarget(ev.target)) {
-          return;
-        }
-        const dir = Math.sign(ev.deltaY);
-        if (!dir) return;
-        const now = performance.now();
-
-        if (locked || now < lockUntil || now < wheelCooldown) {
-          if (inSnappedZone() || window.scrollY <= freeTop() + 16) {
-            ev.preventDefault();
-            wheelCooldown = now + 170;
-          }
-          return;
-        }
-
-        const px = ev.deltaY * (ev.deltaMode === 1 ? 16 : ev.deltaMode === 2 ? window.innerHeight : 1);
-        const dest =
-          nextDestination(dir) ||
-          (dir < 0 && window.scrollY >= freeTop() && window.scrollY + px <= freeTop() + 6
-            ? chapters[chapters.length - 1]
-            : null);
-
-        if (!dest) return;
-        ev.preventDefault();
-        if (Math.abs(ev.deltaY) < 2) return;
-        wheelCooldown = now + 180;
-        goTo(dest);
-      },
-      { passive: false }
-    );
-
-    window.addEventListener(
-      "touchstart",
-      (ev) => {
-        if (!window.__INVITE_OPENED__ || ev.touches.length !== 1 || isInteractiveTarget(ev.target)) {
-          touch = null;
-          return;
-        }
-        const t = ev.touches[0];
-        touch = { x: t.clientX, y: t.clientY, startY: window.scrollY, dir: 0, blocked: false, boundary: false };
-      },
-      { passive: true }
-    );
-
-    window.addEventListener(
-      "touchmove",
-      (ev) => {
-        if (!touch || ev.touches.length !== 1) return;
-        const t = ev.touches[0];
-        const dy = touch.y - t.clientY;
-        const dx = touch.x - t.clientX;
-        if (Math.abs(dy) < 8 || Math.abs(dy) < Math.abs(dx)) return;
-
-        touch.dir = Math.sign(dy);
-        touch.boundary = touch.dir < 0 && touch.startY >= freeTop() && touch.startY + dy <= freeTop() + 12;
-
-        if ((locked && inSnappedZone()) || nextDestination(touch.dir) || touch.boundary) {
-          if (ev.cancelable) ev.preventDefault();
-          touch.blocked = true;
-        }
-      },
-      { passive: false }
-    );
-
-    window.addEventListener(
-      "touchend",
-      (ev) => {
-        if (!touch) return;
-        const t = ev.changedTouches[0];
-        const dy = touch.y - t.clientY;
-        const wasBlocked = touch.blocked;
-        const wasBoundary = touch.boundary;
-        touch = null;
-        if (wasBlocked && Math.abs(dy) > 16 && !locked) {
-          const dest = wasBoundary ? chapters[chapters.length - 1] : nextDestination(Math.sign(dy));
-          if (dest) goTo(dest);
-        }
-      },
-      { passive: true }
-    );
-
-    window.addEventListener("touchcancel", () => {
-      touch = null;
-    }, { passive: true });
-
-    document.addEventListener("keydown", (ev) => {
-      if (!window.__INVITE_OPENED__ || isInteractiveTarget(ev.target) || ev.altKey || ev.metaKey || ev.ctrlKey) return;
-      let dir = 0;
-      if (["ArrowDown", "PageDown", " "].includes(ev.key)) dir = ev.shiftKey && ev.key === " " ? -1 : 1;
-      if (["ArrowUp", "PageUp"].includes(ev.key)) dir = -1;
-      if (!dir) return;
-      const dest = nextDestination(dir);
-      if (dest) {
-        ev.preventDefault();
-        if (!locked) goTo(dest);
-      }
-    });
-
-    // Populate menu & dots
     const menuItems = [
       ...chapters.map((c) => ({ id: c.id, label: c.dataset.chapter })),
       ...(D.events?.length ? [{ id: "celebrations", label: D.events.length === 1 ? "The Celebration" : "The Celebrations" }] : []),
-      ...(D.features?.venues !== false && D.venues?.length ? [{ id: "venues", label: "Getting There" }] : []),
+      ...(D.features?.venues !== false && D.venues?.length ? [{ id: "venues", label: D.venues.length === 1 ? "The Venue" : "The Venues" }] : []),
       { id: "closing", label: "See You Soon" },
     ];
     $("chapterMenu").innerHTML = menuItems
       .map((item) => `<a href="#${esc(item.id)}" data-jump="${esc(item.id)}">${esc(item.label)}<span aria-hidden="true">↗</span></a>`)
-      .join("");
-    $("chapterDots").innerHTML = chapters
-      .map(
-        (c) =>
-          `<button type="button" data-jump="${esc(c.id)}" aria-label="${esc(c.dataset.chapter)}" title="${esc(c.dataset.chapter)}"></button>`
-      )
       .join("");
 
     const menuBtn = $("menuButton");
@@ -972,31 +749,11 @@
         return;
       }
       if (ev.target.closest("[data-next]")) {
-        goTo(chapters[currentIdx() + 1] || freeStart);
+        goTo(chapters[1] || $("celebrations"));
         return;
       }
       if (!ev.target.closest("#chapterMenu, #menuButton")) closeMenu();
     });
-
-    $("prevChapter").addEventListener("click", () => {
-      const dest = nextDestination(-1) || chapters[Math.max(0, currentIdx() - 1)];
-      goTo(dest);
-    });
-    $("nextChapter").addEventListener("click", () => {
-      goTo(chapters[currentIdx() + 1] || freeStart);
-    });
-
-    window.addEventListener(
-      "scroll",
-      () => {
-        cancelAnimationFrame(rafId);
-        rafId = requestAnimationFrame(updateUI);
-      },
-      { passive: true }
-    );
-    window.addEventListener("resize", updateUI);
-    window.addEventListener("invite-opened", updateUI);
-    updateUI();
   }
 
   function initReveals() {
@@ -1014,7 +771,7 @@
           }
         });
       },
-      { threshold: 0.14, rootMargin: "0px 0px -40px 0px" }
+      { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
     );
     items.forEach((el) => obs.observe(el));
   }

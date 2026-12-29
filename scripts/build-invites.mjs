@@ -191,6 +191,7 @@ function main() {
         ...(tier.invitationOverride ? { invitation: tier.invitationOverride } : {}),
       },
       story: master.story,
+      gallery: master.gallery || [],
       venues: filteredVenues,
       events: filteredEvents,
       closing: {
