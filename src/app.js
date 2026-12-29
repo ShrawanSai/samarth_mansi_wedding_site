@@ -528,7 +528,7 @@
       const playing = !music.paused;
       btn.setAttribute("aria-pressed", String(playing));
       btn.querySelector(".music-label").textContent = playing ? "Mute" : "Music";
-      btn.title = playing ? "Mute instrumental music" : "Play instrumental music";
+      btn.title = playing ? "Mute music" : "Play music";
     };
 
     btn.addEventListener("click", async () => {
@@ -705,7 +705,7 @@
       { id: "closing", label: "See You Soon" },
     ];
     $("chapterMenu").innerHTML = menuItems
-      .map((item) => `<a href="#${esc(item.id)}" data-jump="${esc(item.id)}">${esc(item.label)}<span aria-hidden="true">↗</span></a>`)
+      .map((item) => `<a href="#${esc(item.id)}" data-jump="${esc(item.id)}">${esc(item.label)}</a>`)
       .join("");
 
     const menuBtn = $("menuButton");

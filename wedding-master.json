@@ -135,7 +135,7 @@
     { "photo": "assets/gallery/photo-1.jpg", "photoPosition": "50% 50%", "alt": "Marigolds and rose petals" },
     { "photo": "assets/gallery/photo-2.jpg", "photoPosition": "50% 60%", "alt": "Henna-adorned hands with marigold garlands" },
     { "photo": "assets/gallery/photo-3.jpg", "photoPosition": "50% 50%", "alt": "Candles floating among flower petals" },
-    { "photo": "assets/gallery/photo-4.jpg", "photoPosition": "50% 50%", "alt": "Hands covered in bridal mehendi" }
+    { "photo": "assets/gallery/photo-4.jpg", "photoPosition": "42% 50%", "alt": "Red and gold bridal bangles on embroidered silk" }
   ],
   "venues": [
     {
@@ -227,7 +227,7 @@
   ],
   "closing": {
     "hashtag": "#MansiAndSamarth",
-    "instagramUrl": "https://www.instagram.com/",
+    "instagramUrl": "",
     "instagramLabel": "Follow Our Moments",
     "invitationFile": "assets/documents/invitation.pdf",
     "invitationLabel": "Download Invitation PDF"

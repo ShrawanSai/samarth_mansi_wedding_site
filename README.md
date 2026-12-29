@@ -57,11 +57,15 @@ src/assets/
 ├── events/<event>/artwork.jpg    # Small line illustration for each event
 ├── venue/qr.png                  # Venue QR code
 ├── closing/photo.jpg             # Closing background photo
-├── music/track.mp3               # Instrumental background music
+├── music/track.mp3               # Background music (any MP3; it loops)
 └── documents/invitation.pdf      # Downloadable wedding card PDF
 ```
 
 If a photo is cropped badly, adjust its `photoPosition` in `wedding-master.json` (`"50% 20%"` keeps more of the top, `"50% 80%"` more of the bottom). To add or remove photos in the band or the newspaper, add or remove entries under `gallery` or `story.milestones`.
+
+**Music:** any MP3 works as long as it is named exactly `track.mp3`. It loops, and only downloads when a guest taps the music note, but keep it under about 5 MB so it starts quickly on mobile data. To remove the music button, set `"music": false` under `features`. Use a song you have the right to share, since the site is public.
+
+**Instagram:** paste the full profile address (`https://www.instagram.com/yourname/`) into `closing.instagramUrl`. While it is blank, the button stays hidden.
 
 If the venue changes, update both `venue/qr.png` and that venue's `mapsUrl`: the picture and the button are separate.
 
