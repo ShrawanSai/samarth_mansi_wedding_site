@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Option 2 Static Token-Split Builder (Zero Dependencies)
+ * Option 2 Static Token-Split Builder (no npm packages)
  *
  * Reads private `wedding-master.json` and builds a deploy-ready `dist/` folder:
  * - NEVER copies `wedding-master.json` into `dist/`.
@@ -13,6 +13,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { findChrome, writeInvitationPdf } from "./invitation-pdf.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -172,6 +173,7 @@ function main() {
   );
 
   const linkRows = [];
+  const chrome = findChrome();
   const baseUrl = String(master.site?.baseUrl || "https://your-domain.com").replace(/\/+$/, "");
 
   for (const tier of master.tiers) {
@@ -206,6 +208,19 @@ function main() {
       },
     };
 
+    const tierDir = path.join(DIST_DIR, "i", tier.token);
+    fs.mkdirSync(tierDir, { recursive: true });
+
+    // "auto" draws a one-page PDF for this guest group; without it the button is hidden
+    if (payload.closing.invitationFile === "auto") {
+      const pdf = "Mansi-Samarth-Invitation.pdf";
+      const made = chrome && writeInvitationPdf(chrome, payload, SRC_DIR, path.join(tierDir, pdf));
+      payload.closing.invitationFile = made ? `i/${tier.token}/${pdf}` : "";
+      if (!made) {
+        console.warn(`[WARNING] No PDF made for '${tier.id}' (${chrome ? "Chrome could not draw it on one page" : "Google Chrome not found"}); its download button is hidden.`);
+      }
+    }
+
     const jsonStr = JSON.stringify(payload, null, 2);
     fs.writeFileSync(path.join(DIST_DIR, "data", `${tier.token}.json`), jsonStr, "utf8");
     fs.writeFileSync(
@@ -214,8 +229,6 @@ function main() {
       "utf8"
     );
 
-    const tierDir = path.join(DIST_DIR, "i", tier.token);
-    fs.mkdirSync(tierDir, { recursive: true });
     fs.writeFileSync(
       path.join(tierDir, "index.html"),
       buildTierEntryHtml(rawIndexHtml, tier.token, master),

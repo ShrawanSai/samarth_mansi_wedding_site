@@ -128,6 +128,8 @@ foreach ($tier in $Master.tiers) {
   if ($tier.PSObject.Properties['invitationFile'] -and -not [string]::IsNullOrWhiteSpace($tier.invitationFile)) {
     $ClosingCopy['invitationFile'] = $tier.invitationFile
   }
+  # The automatic PDF is only drawn by build-invites.mjs, so hide the button in this preview
+  if ($ClosingCopy['invitationFile'] -eq 'auto') { $ClosingCopy['invitationFile'] = '' }
 
   # Clone features & apply optional tier overrides
   $FeaturesCopy = [ordered]@{}

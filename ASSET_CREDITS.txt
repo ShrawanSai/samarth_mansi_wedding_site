@@ -7,6 +7,7 @@ They show nobody from the wedding and can be replaced at any time:
 assets/events/haldi/photo.jpg: Sangram Rakate, https://unsplash.com/photos/marigold-and-jasmine-flower-garlands-EEeGY0XgNSw
 assets/events/mehendi/photo.jpg: Vitaliy Lyubezhanin, https://unsplash.com/photos/persons-right-mehndi-tattoo-W1gGN71UOzI
 assets/events/sangeet/photo.jpg: Udayaditya Barua, https://unsplash.com/photos/lit-oil-lamps-on-decorative-tray-xisPXJqwQkA
+assets/events/grah-shanti/photo.jpg: anik das, https://unsplash.com/photos/an-indian-religious-pot-with-flowers-and-leaves-gZVRcvQ1u4M
 assets/events/wedding/photo.jpg: Sushanta Rokka, https://unsplash.com/photos/hands-exchanging-rings-during-a-traditional-ceremony-j5yIy5VMl-Y
 assets/gallery/photo-1.jpg: Kruti Mehta, https://unsplash.com/photos/marigolds-and-rose-petals-eeHR9Il2lts
 assets/gallery/photo-2.jpg: Rejaul Karim, https://unsplash.com/photos/hands-adorned-with-henna-and-marigold-garlands-ZVRwm75I4S8
@@ -14,9 +15,9 @@ assets/gallery/photo-3.jpg: Musabbir Hossain, https://unsplash.com/photos/small-
 assets/gallery/photo-4.jpg: Hush Naidoo Jade Photography, https://unsplash.com/photos/gold-and-red-floral-textile-lwjBhbslaF4
 assets/closing/photo.jpg: Rohit Dey, https://unsplash.com/photos/row-of-lit-diyas-in-the-dark-xpbtYpwKaUo
 
-assets/events/*/artwork.jpg: original generated matching line-art ceremony assets, created for this preview, not representations of actual decor. Prompt: 2x2 warm ivory Indian heritage fine-line illustrations of turmeric and kalash, henna hands, musical instruments and a wedding mandap with sacred fire. Cropped into four separate replaceable JPG images.
+assets/events/*/artwork.jpg: original generated matching line-art ceremony assets, created for this preview, not representations of actual decor. Prompt: 2x2 warm ivory Indian heritage fine-line illustrations of turmeric and kalash, henna hands, musical instruments and a wedding mandap with sacred fire. Cropped into four separate replaceable JPG images. The grah-shanti artwork is a detail of the haldi one.
 assets/logo/logo.png, assets/logo/monogram.png: the couple's own logo, supplied by them (monogram cropped from the full logo).
 assets/venue/qr.png: venue QR code supplied by the couple.
 assets/music/track.mp3: original synthesized instrumental sample made for this website, not based on an existing recording or song.
-assets/documents/invitation.pdf: explicitly labeled example PDF generated from sample dates and details.
+Invitation PDF: drawn at build time by scripts/invitation-pdf.mjs from the files above.
 assets/fonts/: open fonts Cormorant Garamond, Lora, Noto Serif Gujarati and Devanagari, with accompanying licenses.

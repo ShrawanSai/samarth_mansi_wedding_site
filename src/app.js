@@ -119,6 +119,12 @@
     return `${hour % 12 || 12}:${m} ${hour < 12 ? "AM" : "PM"}`;
   }
 
+  function eventTime(evt) {
+    const start = formatTime(evt.start);
+    if (!start) return "Time to be announced";
+    return evt.end ? `${start} – ${formatTime(evt.end)}` : start;
+  }
+
   function icsEscape(str) {
     return String(str || "")
       .replace(/\\/g, "\\\\")
@@ -135,7 +141,10 @@
     if (!evt) return;
     const start = new Date(`${evt.date}T${evt.start}:00+05:30`);
     const end = new Date(`${evt.date}T${evt.end}:00+05:30`);
-    if (!Number.isFinite(start.getTime()) || !Number.isFinite(end.getTime()) || end <= start) return;
+    const timed = Number.isFinite(start.getTime()) && Number.isFinite(end.getTime()) && end > start;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(evt.date || "")) return;
+    // Until a time is set, save it as an all-day entry
+    const nextDay = new Date(Date.parse(`${evt.date}T00:00:00Z`) + 86400000).toISOString().slice(0, 10);
 
     const venue = venues.find((v) => v.id === evt.venueId);
     const lines = [
@@ -146,8 +155,8 @@
       "BEGIN:VEVENT",
       `UID:${evt.id}-${evt.date}@mansi-samarth-wedding`,
       `DTSTAMP:${toUtcIcs(new Date())}`,
-      `DTSTART:${toUtcIcs(start)}`,
-      `DTEND:${toUtcIcs(end)}`,
+      timed ? `DTSTART:${toUtcIcs(start)}` : `DTSTART;VALUE=DATE:${evt.date.replace(/-/g, "")}`,
+      timed ? `DTEND:${toUtcIcs(end)}` : `DTEND;VALUE=DATE:${nextDay.replace(/-/g, "")}`,
       `SUMMARY:${icsEscape((previewMode ? "SAMPLE — " : "") + evt.name + " | " + coupleName)}`,
       `LOCATION:${icsEscape(venue ? `${venue.name}, ${venue.address}` : "")}`,
       `DESCRIPTION:${icsEscape(evt.attire ? "Dress code: " + evt.attire : "")}`,
@@ -180,6 +189,7 @@
     applyTheme(activeTheme, D.focalPoints);
 
     const isOn = (flag) => D.features?.[flag] !== false;
+    document.documentElement.classList.toggle("free-scroll", !isOn("sectionScroll"));
     const coupleName = `${D.couple.bride} & ${D.couple.groom}`;
     const asset = (slot) => esc(D.assets?.[slot] || "");
     const photo = (slot, alt, eager = false, extraClass = "photo-grade") =>
@@ -235,7 +245,7 @@
       </span>`;
 
     const chapter = (id, label, body, cls = "") =>
-      `<section id="${id}" class="chapter ${cls}" data-chapter="${esc(label)}" tabindex="-1">${body}</section>`;
+      `<section id="${id}" class="page chapter ${cls}" data-chapter="${esc(label)}" tabindex="-1">${body}</section>`;
 
     let html = "";
 
@@ -253,7 +263,7 @@
            <div class="hero-rule" aria-hidden="true"></div>
            <p class="hero-date">${esc(weddingDateFull)} · ${esc(D.couple.city)}</p>
            <p class="hero-invite">${esc(D.couple.invitation)}</p>
-           <button type="button" class="text-link hero-next" data-next>Begin the Story <span aria-hidden="true">↓</span></button>
+           <button type="button" class="text-link hero-next" data-begin>Begin the Story <span aria-hidden="true">↓</span></button>
          </div>
          <div class="hero-media">
            <div class="hero-image">${photo("hero", `${coupleName} beneath twilight golden sparklers`, true)}</div>
@@ -342,6 +352,27 @@
       );
     }
 
+    // Each photo turns over to a short note. While the site is in preview, a blank
+    // "text" shows a reminder; once previewMode is off, a card with no text stays a photo.
+    const storyText = (m) =>
+      m.text || (D.previewMode ? `Your words go here: two or three sentences about “${m.title}”.` : "");
+    const storyCard = (m) => {
+      const text = storyText(m);
+      const front = `<span class="story-face story-front">
+          <span class="story-frame">${slot(m, m.title)}</span>
+          <span class="story-title">${esc(m.title)}${m.date ? `<small>${esc(m.date)}</small>` : ""}</span>
+        </span>`;
+      if (!text) return `<div class="story-shot"><span class="story-turn">${front}</span></div>`;
+      return `<button type="button" class="story-shot" data-flip aria-expanded="false">
+          <span class="story-turn">${front}
+            <span class="story-face story-back">
+              <strong>${esc(m.title)}</strong>
+              <span class="story-text${m.text ? "" : " is-sample"}${text.length > 220 ? " is-long" : ""}">${esc(text)}</span>
+            </span>
+          </span>
+        </button>`;
+    };
+
     // Chapter 5: The M & S Chronicle — picture-led newspaper front page
     if (isOn("loveStory") && D.story) {
       html += chapter(
@@ -357,16 +388,9 @@
            <div class="double-rule" aria-hidden="true"></div>
            <h3 class="story-headline">${esc(D.story.headline)}</h3>
            <div class="story-shots">
-             ${(D.story.milestones || [])
-               .map(
-                 (m) => `
-               <figure class="story-shot">
-                 <div class="story-frame">${slot(m, m.title)}</div>
-                 <figcaption>${esc(m.title)}${m.date ? `<small>${esc(m.date)}</small>` : ""}</figcaption>
-               </figure>`
-               )
-               .join("")}
+             ${(D.story.milestones || []).map(storyCard).join("")}
            </div>
+           ${(D.story.milestones || []).some(storyText) ? '<p class="story-hint">Tap a photo to turn it over</p>' : ""}
          </article>`,
         styleKey === "b" ? "dark-chapter story" : "paper-chapter story"
       );
@@ -379,20 +403,20 @@
 
     html += `<div class="regular-flow" id="celebrations" tabindex="-1">`;
 
-    if (D.gallery?.length) {
-      html += `
-        <div class="photo-band">
-          ${D.gallery.map((g) => `<div class="photo-tile reveal">${slot(g, "")}</div>`).join("")}
-        </div>`;
-    }
-
     if (isOn("events") && events.length > 0) {
       html += `
-        <section class="section-wrap">
+        <section class="page celebrations-title">
+          ${
+            D.gallery?.length
+              ? `<div class="photo-band">${D.gallery.map((g) => `<div class="photo-tile">${slot(g, "")}</div>`).join("")}</div>`
+              : ""
+          }
           <div class="section-heading reveal">
             <h2>${isSingleEvent ? "The Celebration" : "The Celebrations"}</h2>
             ${ornament}
           </div>
+        </section>
+        <section class="event-section">
           <div class="event-list">
             ${events
               .map((evt) => {
@@ -400,9 +424,9 @@
                 const mapHref = safeHref(v?.mapsUrl);
                 const langAttr = evt.ceremonialLang ? ` lang="${esc(evt.ceremonialLang)}"` : "";
                 return `
-                  <article class="event-card mood-${esc(evt.id)} reveal" id="event-${esc(evt.id)}">
+                  <article class="page event-card mood-${esc(evt.id)}" id="event-${esc(evt.id)}">
                     <div class="event-photo">${slot(evt, evt.name)}</div>
-                    <div class="event-copy">
+                    <div class="event-copy reveal">
                       ${cornerSvgs}
                       <div class="event-art">
                         <img src="assets/events/${esc(evt.id)}/artwork.jpg" alt="${esc(evt.illustrationAlt || "")}" loading="lazy" decoding="async">
@@ -410,23 +434,25 @@
                       <h3>${esc(evt.name)}</h3>
                       ${evt.ceremonial ? `<p class="ceremonial event-ceremonial"${langAttr}>${esc(evt.ceremonial)}</p>` : ""}
                       <p class="event-date">${esc(formatDate(evt.date, { weekday: "long", day: "numeric", month: "long" }))}</p>
-                      <p class="event-time">${esc(formatTime(evt.start))}${evt.end ? " – " + esc(formatTime(evt.end)) : ""}</p>
+                      <p class="event-time">${esc(eventTime(evt))}</p>
                       ${
                         isOn("dressCodes") && evt.attire
                           ? `<div class="attire">
                                <span class="attire-label">Dress Code</span>
                                <strong>${esc(evt.attire)}</strong>
-                               <div class="swatches">
-                                 ${(evt.colors || [])
-                                   .map(
-                                     (c) => `
+                               ${
+                                 evt.colors?.length
+                                   ? `<div class="swatches">${evt.colors
+                                       .map(
+                                         (c) => `
                                    <div class="swatch-item">
                                      <span class="swatch" style="background:${safeHex(c.hex) || "var(--paper-warm)"}" aria-hidden="true"></span>
                                      <small>${esc(c.name)}</small>
                                    </div>`
-                                   )
-                                   .join("")}
-                               </div>
+                                       )
+                                       .join("")}</div>`
+                                   : ""
+                               }
                              </div>`
                           : ""
                       }
@@ -444,7 +470,7 @@
 
     if (isOn("venues") && venues.length > 0) {
       html += `
-        <section id="venues" class="venues-section section-wrap">
+        <section id="venues" class="page venues-section section-wrap">
           <div class="section-heading reveal">
             <h2>${venues.length === 1 ? "The Venue" : "The Venues"}</h2>
             ${ornament}
@@ -479,7 +505,7 @@
     // Closing Chapter
     const instaHref = safeHref(D.closing?.instagramUrl);
     html += `
-      <section class="closing dark-chapter" id="closing">
+      <section class="page closing dark-chapter" id="closing">
         <div class="closing-photo">${photo("closing", "", false, "")}</div>
         <div class="closing-shade" aria-hidden="true"></div>
         <div class="closing-copy reveal">
@@ -515,6 +541,8 @@
     initEnvelope(D);
     initCountdown(D);
     initNavigation(D, coupleName);
+    initTour();
+    initStoryCards();
     initReveals();
     initHashtagCopy();
   }
@@ -668,7 +696,8 @@
     setInterval(tick, 1000);
   }
 
-  // Plain native scrolling: this only drives the menu, jump links and topbar contrast
+  // Scrolling is always the browser's own. On phones, style.css adds native scroll snapping
+  // so one swipe moves one page; this only drives the menu, jump links and topbar contrast.
   function initNavigation(D, coupleName) {
     const chapters = [...document.querySelectorAll(".chapter")];
     const darkAreas = [
@@ -748,12 +777,151 @@
         downloadIcs(wed, D.venues || [], coupleName, D.previewMode);
         return;
       }
-      if (ev.target.closest("[data-next]")) {
-        goTo(chapters[1] || $("celebrations"));
-        return;
-      }
       if (!ev.target.closest("#chapterMenu, #menuButton")) closeMenu();
     });
+  }
+
+  // "Begin the Story": glides from page to page, pausing on each, until the guest takes over
+  function initTour() {
+    const root = document.documentElement;
+    const button = $("tourButton");
+    const GLIDE_MS = 1700;
+    // How long to stay on a page before moving on: longer where there is more to read
+    const restOn = (page) =>
+      page.id === "story" ? 5500 : page.matches(".event-card, .venues-section") ? 4300 : 3200;
+    let playing = false;
+    let frame = 0;
+    let timer = 0;
+    let hideTimer = 0;
+
+    const maxY = () => root.scrollHeight - window.innerHeight;
+    // One stop per page, plus extra stops inside any page taller than the screen
+    const stops = () => {
+      const list = [];
+      document.querySelectorAll(".page").forEach((page) => {
+        const top = page.getBoundingClientRect().top + window.scrollY;
+        const extra = page.offsetHeight - window.innerHeight;
+        list.push({ y: top, page });
+        // The address bar can hide or show part of a page; only a real overflow needs a second stop
+        if (extra > 110) list.push({ y: top + extra, page });
+      });
+      return list.map((s) => ({ ...s, y: Math.round(Math.min(s.y, maxY())) }));
+    };
+
+    // Snapping is switched off only while a glide is moving, and back on once it lands on a page
+    const glide = (y, ms, done) => {
+      cancelAnimationFrame(frame);
+      root.classList.add("gliding");
+      const from = window.scrollY;
+      const began = performance.now();
+      const step = (now) => {
+        const p = Math.min(1, (now - began) / ms);
+        const eased = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+        window.scrollTo({ top: from + (y - from) * eased, behavior: "instant" });
+        if (p < 1) {
+          frame = requestAnimationFrame(step);
+        } else {
+          frame = 0;
+          root.classList.remove("gliding");
+          done?.();
+        }
+      };
+      frame = requestAnimationFrame(step);
+    };
+
+    const show = () => {
+      button.hidden = false;
+      button.setAttribute("aria-pressed", String(playing));
+      button.title = playing ? "Pause auto-scroll" : "Continue auto-scroll";
+      clearTimeout(hideTimer);
+      if (!playing) hideTimer = setTimeout(() => (button.hidden = true), 9000);
+    };
+
+    const next = () => {
+      const stop = stops().find((s) => s.y > window.scrollY + 40);
+      if (!stop) {
+        pause();
+        return;
+      }
+      glide(stop.y, GLIDE_MS, () => {
+        timer = setTimeout(next, restOn(stop.page));
+      });
+    };
+
+    const play = () => {
+      if (prefersReduced()) {
+        const stop = stops().find((s) => s.y > window.scrollY + 40);
+        if (stop) window.scrollTo(0, stop.y);
+        return;
+      }
+      playing = true;
+      show();
+      next();
+    };
+
+    // If a finger lands mid-glide, let go at once and ease to the nearest page when it lifts
+    const settle = () => {
+      cancelAnimationFrame(frame);
+      let last = window.scrollY;
+      let still = 0;
+      const watch = () => {
+        if (playing || !root.classList.contains("gliding")) return;
+        still = Math.abs(window.scrollY - last) < 1 ? still + 1 : 0;
+        last = window.scrollY;
+        if (still < 6) {
+          frame = requestAnimationFrame(watch);
+          return;
+        }
+        const near = stops().reduce((a, b) => (Math.abs(b.y - last) < Math.abs(a.y - last) ? b : a));
+        glide(snaps() ? near.y : last, snaps() ? 420 : 1);
+      };
+      frame = requestAnimationFrame(watch);
+    };
+    const snaps = () => getComputedStyle(root).getPropertyValue("--page-snap").trim() === "on";
+
+    const pause = () => {
+      if (!playing) return;
+      playing = false;
+      clearTimeout(timer);
+      cancelAnimationFrame(frame);
+      show();
+    };
+
+    const takeOver = (ev) => {
+      if (ev.target instanceof Element && ev.target.closest("#tourButton")) return;
+      if (ev.type === "keydown" && !/^(Arrow|Page|Home|End| |Escape|Tab)/.test(ev.key)) return;
+      const moving = root.classList.contains("gliding");
+      pause();
+      if (moving && ev.type !== "touchstart") settle();
+      else if (moving) {
+        ["touchend", "touchcancel"].forEach((type) => window.addEventListener(type, settle, { once: true, passive: true }));
+      }
+    };
+    ["touchstart", "wheel", "keydown", "mousedown"].forEach((type) =>
+      window.addEventListener(type, takeOver, { passive: true })
+    );
+
+    button.addEventListener("click", () => {
+      if (!playing) {
+        play();
+        return;
+      }
+      const moving = root.classList.contains("gliding");
+      pause();
+      if (moving) settle();
+    });
+    document.querySelector("[data-begin]")?.addEventListener("click", play);
+  }
+
+  function initStoryCards() {
+    const cards = [...document.querySelectorAll("[data-flip]")];
+    cards.forEach((card) =>
+      card.addEventListener("click", () => {
+        const open = card.getAttribute("aria-expanded") !== "true";
+        cards.forEach((c) => c.setAttribute("aria-expanded", String(c === card && open)));
+        document.querySelector(".story-hint").textContent = open ? "Tap again to turn it back" : "Tap a photo to turn it over";
+      })
+    );
   }
 
   function initReveals() {

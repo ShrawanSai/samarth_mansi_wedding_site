@@ -113,21 +113,24 @@
     "milestones": [
       {
         "title": "The First Hello",
+        "text": "",
         "date": "",
         "photo": "assets/story/milestone-1.jpg",
-        "photoPosition": "50% 82%"
+        "photoPosition": "50% 64%"
       },
       {
         "title": "The Little Adventures",
+        "text": "",
         "date": "",
         "photo": "assets/story/milestone-2.jpg",
         "photoPosition": "50% 50%"
       },
       {
         "title": "The Big Question",
+        "text": "",
         "date": "",
         "photo": "assets/story/milestone-3.jpg",
-        "photoPosition": "50% 62%"
+        "photoPosition": "50% 25%"
       }
     ]
   },
@@ -149,6 +152,20 @@
   ],
   "events": [
     {
+      "id": "mehendi",
+      "photo": "assets/events/mehendi/photo.jpg",
+      "photoPosition": "50% 60%",
+      "name": "Mehendi",
+      "ceremonial": "मेहंदी",
+      "ceremonialLang": "hi",
+      "date": "2027-02-20",
+      "start": "",
+      "end": "",
+      "venueId": "laxmi-villa",
+      "attire": "Festive & Floral",
+      "illustrationAlt": "Fine-line Indian heritage illustration of henna-adorned hands and botanicals"
+    },
+    {
       "id": "haldi",
       "photo": "assets/events/haldi/photo.jpg",
       "photoPosition": "50% 70%",
@@ -156,8 +173,8 @@
       "ceremonial": "हल्दी",
       "ceremonialLang": "hi",
       "date": "2027-02-20",
-      "start": "10:00",
-      "end": "12:00",
+      "start": "",
+      "end": "",
       "venueId": "laxmi-villa",
       "attire": "Shades of Pink",
       "colors": [
@@ -166,25 +183,6 @@
         { "name": "Fuchsia", "hex": "#C94D79" }
       ],
       "illustrationAlt": "Fine-line Indian heritage illustration of haldi bowls, kalash, and marigolds"
-    },
-    {
-      "id": "mehendi",
-      "photo": "assets/events/mehendi/photo.jpg",
-      "photoPosition": "50% 60%",
-      "name": "Mehendi",
-      "ceremonial": "मेहंदी",
-      "ceremonialLang": "hi",
-      "date": "2027-02-20",
-      "start": "15:00",
-      "end": "17:30",
-      "venueId": "laxmi-villa",
-      "attire": "Garden Greens",
-      "colors": [
-        { "name": "Sage", "hex": "#A3AE86" },
-        { "name": "Olive", "hex": "#6B7744" },
-        { "name": "Forest", "hex": "#365542" }
-      ],
-      "illustrationAlt": "Fine-line Indian heritage illustration of henna-adorned hands and botanicals"
     },
     {
       "id": "sangeet",
@@ -198,12 +196,21 @@
       "end": "23:00",
       "venueId": "laxmi-villa",
       "attire": "Evening Glamour",
-      "colors": [
-        { "name": "Ruby", "hex": "#7E3040" },
-        { "name": "Sapphire", "hex": "#2C4675" },
-        { "name": "Antique Gold", "hex": "#C6A269" }
-      ],
       "illustrationAlt": "Fine-line Indian heritage illustration of sitar, tabla, ghungroo, and lanterns"
+    },
+    {
+      "id": "grah-shanti",
+      "photo": "assets/events/grah-shanti/photo.jpg",
+      "photoPosition": "58% 70%",
+      "name": "Grah Shanti",
+      "ceremonial": "ગ્રહ શાંતિ",
+      "ceremonialLang": "gu",
+      "date": "2027-02-21",
+      "start": "09:00",
+      "end": "13:00",
+      "venueId": "laxmi-villa",
+      "attire": "Simple & Traditional",
+      "illustrationAlt": "Fine-line Indian heritage illustration of a kalash with coconut, mango leaves and marigolds"
     },
     {
       "id": "wedding",
@@ -213,15 +220,10 @@
       "ceremonial": "શુભ લગ્ન",
       "ceremonialLang": "gu",
       "date": "2027-02-21",
-      "start": "11:00",
-      "end": "14:00",
+      "start": "",
+      "end": "",
       "venueId": "laxmi-villa",
       "attire": "Traditional Elegance",
-      "colors": [
-        { "name": "Champagne", "hex": "#D5BC92" },
-        { "name": "Peach", "hex": "#E7A88C" },
-        { "name": "Maroon", "hex": "#783B42" }
-      ],
       "illustrationAlt": "Fine-line Indian heritage illustration of a floral wedding mandap and sacred fire"
     }
   ],
@@ -229,7 +231,7 @@
     "hashtag": "#MansiAndSamarth",
     "instagramUrl": "https://www.instagram.com/samarthkimannpasand/",
     "instagramLabel": "Follow Our Moments",
-    "invitationFile": "assets/documents/invitation.pdf",
+    "invitationFile": "auto",
     "invitationLabel": "Download Invitation PDF"
   },
   "assets": {
@@ -251,6 +253,7 @@
   },
   "features": {
     "opening": true,
+    "sectionScroll": true,
     "music": true,
     "meetCouple": true,
     "saveDate": true,
@@ -266,9 +269,9 @@
   "tiers": [
     {
       "id": "family",
-      "label": "Immediate Family & Close Friends (All 4 Events)",
+      "label": "Immediate Family & Close Friends (All 5 Events)",
       "token": "k9x4m2p7q3v8",
-      "allowedEvents": ["haldi", "mehendi", "sangeet", "wedding"]
+      "allowedEvents": ["mehendi", "haldi", "sangeet", "grah-shanti", "wedding"]
     },
     {
       "id": "friends",

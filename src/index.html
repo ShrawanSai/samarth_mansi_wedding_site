@@ -77,11 +77,14 @@
         <div class="envelope-right env-part" aria-hidden="true"></div>
         <div class="envelope-bottom env-part" aria-hidden="true"></div>
 
-        <button type="button" id="waxSeal" class="wax-seal" aria-label="Break the wax seal to open the invitation">
+        <button type="button" id="waxSeal" class="wax-seal" aria-label="Peel back the wax seal to open the invitation">
           <span class="seal-halo" aria-hidden="true"></span>
-          <span class="seal-wax seal-whole" aria-hidden="true"><img data-monogram alt=""></span>
-          <span class="seal-wax seal-left" aria-hidden="true"><img data-monogram alt=""></span>
-          <span class="seal-wax seal-right" aria-hidden="true"><img data-monogram alt=""></span>
+          <!-- Peels like a sticker: the front is clipped away along a fold line while a
+               mirrored copy of its underside (.peel-flap) rolls back over it -->
+          <span class="seal-peel" aria-hidden="true">
+            <span class="peel-front"><span class="seal-wax"><img data-monogram alt=""></span></span>
+            <span class="peel-flap"><span class="peel-under"><span class="seal-wax"></span></span></span>
+          </span>
         </button>
       </div>
     </div>
@@ -103,6 +106,10 @@
       <span id="previewFlag" class="preview-flag" hidden>Sample Preview</span>
 
       <div class="top-actions">
+        <button type="button" id="tourButton" class="glass-control tour-control" aria-pressed="false" hidden>
+          <span class="tour-icon" aria-hidden="true"></span>
+          <span>Auto-scroll</span>
+        </button>
         <button type="button" id="musicButton" aria-pressed="false" class="glass-control music-control" aria-label="Background music" title="Play music">
           <svg class="music-icon" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M9 17.5V5.5l10-2v12"/>
