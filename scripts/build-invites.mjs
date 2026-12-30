@@ -214,7 +214,7 @@ function main() {
     // "auto" draws a one-page PDF for this guest group; without it the button is hidden
     if (payload.closing.invitationFile === "auto") {
       const pdf = "Mansi-Samarth-Invitation.pdf";
-      const made = chrome && writeInvitationPdf(chrome, payload, SRC_DIR, path.join(tierDir, pdf));
+      const made = chrome && writeInvitationPdf(chrome, payload, master.invitationCard || {}, SRC_DIR, path.join(tierDir, pdf));
       payload.closing.invitationFile = made ? `i/${tier.token}/${pdf}` : "";
       if (!made) {
         console.warn(`[WARNING] No PDF made for '${tier.id}' (${chrome ? "Chrome could not draw it on one page" : "Google Chrome not found"}); its download button is hidden.`);

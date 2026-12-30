@@ -69,7 +69,7 @@ If a photo is cropped badly, adjust its `photoPosition` in `wedding-master.json`
 
 **Dress codes:** `attire` is the text. Add `colors` to an event to show colour dots under it, or leave `colors` out for none.
 
-**Invitation PDF:** with `"invitationFile": "auto"`, every build draws a one-page PDF for each guest group from the same photos, dates and theme, listing only that group's events. To use your own design instead, upload it to `src/assets/documents/` and set `invitationFile` to its path, for example `"assets/documents/card.pdf"`. The automatic PDF needs Google Chrome; GitHub has it, and if it is missing the download button is hidden. The Windows PowerShell build does not draw it.
+**Invitation PDF:** with `"invitationFile": "auto"`, every build draws a one-page traditional wedding card (kankotri) for each guest group, listing only that group's events. Its wording is under `invitationCard`: `shlok`, `request`, `closing`, the programme headings, and `brideFamily` / `groomFamily` for the parents' names (for example `"Daughter of Smt. … & Shri …"`; left empty, the line is skipped). Use `\n` for a new line. To use your own design instead, upload it to `src/assets/documents/` and set `invitationFile` to its path, for example `"assets/documents/card.pdf"`. The automatic PDF needs Google Chrome; GitHub has it, and if it is missing the download button is hidden. The Windows PowerShell build does not draw it.
 
 **Music:** any MP3 works as long as it is named exactly `track.mp3`. It loops, and only downloads when a guest taps the music note, but keep it under about 5 MB so it starts quickly on mobile data. To remove the music button, set `"music": false` under `features`. Use a song you have the right to share, since the site is public.
 

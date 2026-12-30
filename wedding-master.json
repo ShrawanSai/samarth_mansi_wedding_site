@@ -227,6 +227,15 @@
       "illustrationAlt": "Fine-line Indian heritage illustration of a floral wedding mandap and sacred fire"
     }
   ],
+  "invitationCard": {
+    "shlok": "વક્રતુંડ મહાકાય સૂર્યકોટિ સમપ્રભ ।\nનિર્વિઘ્નં કુરુ મે દેવ સર્વકાર્યેષુ સર્વદા ॥",
+    "request": "With the blessings of our elders and families,\nwe request the honour of your presence\nat the wedding of",
+    "brideFamily": "",
+    "groomFamily": "",
+    "programmeTitle": "Wedding Celebrations",
+    "programmeScript": "માંગલિક પ્રસંગો",
+    "closing": "Your presence and blessings will make our joy complete."
+  },
   "closing": {
     "hashtag": "#MansiAndSamarth",
     "instagramUrl": "https://www.instagram.com/samarthkimannpasand/",

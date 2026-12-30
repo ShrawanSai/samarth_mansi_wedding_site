@@ -19,5 +19,8 @@ assets/events/*/artwork.jpg: original generated matching line-art ceremony asset
 assets/logo/logo.png, assets/logo/monogram.png: the couple's own logo, supplied by them (monogram cropped from the full logo).
 assets/venue/qr.png: venue QR code supplied by the couple.
 assets/music/track.mp3: original synthesized instrumental sample made for this website, not based on an existing recording or song.
-Invitation PDF: drawn at build time by scripts/invitation-pdf.mjs from the files above.
+Invitation PDF: drawn at build time by scripts/invitation-pdf.mjs. The border, arch, garlands and kalash are original.
+assets/card/ganesha.svg: "Lord Ganapati-4" by gsagri04, https://openclipart.org/detail/173903/lord-ganapati4 (CC0, public domain).
+assets/fonts/GreatVibes-Regular.woff2: Great Vibes, SIL Open Font License (GreatVibes-LICENSE.txt).
+assets/couple/photo-right.jpg: supplied in black and white; colour restored to match the other two photos from the same shoot. The original is in the git history.
 assets/fonts/: open fonts Cormorant Garamond, Lora, Noto Serif Gujarati and Devanagari, with accompanying licenses.
