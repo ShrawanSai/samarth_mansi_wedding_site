@@ -80,7 +80,13 @@ function validateMaster(master) {
     }
     if (eventIds.has(evt.id)) fail(`Duplicate event id: ${evt.id}`);
     eventIds.add(evt.id);
-    if (!venueIds.has(evt.venueId)) {
+    for (const s of evt.schedule || []) {
+      if (!s.label || !/^\d{2}:\d{2}$/.test(s.time || "")) {
+        fail(`Event '${evt.id}' has a schedule entry without a label or a 24-hour time like "19:30".`);
+      }
+    }
+    // A blank venueId is allowed: the function is listed without a venue
+    if (evt.venueId && !venueIds.has(evt.venueId)) {
       fail(`Event '${evt.id}' references unknown venueId '${evt.venueId}'.`);
     }
   }

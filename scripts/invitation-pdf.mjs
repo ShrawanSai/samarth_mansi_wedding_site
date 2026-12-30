@@ -36,10 +36,13 @@ const formatTime = (hhmm) => {
 };
 
 const eventTime = (evt) => {
+  if (evt.showTime === false) return "";
   const start = formatTime(evt.start);
   if (!start) return "Time to be announced";
-  return evt.end ? `${start} – ${formatTime(evt.end)}` : start;
+  return evt.end ? `${start} – ${formatTime(evt.end)}` : `${start} onwards`;
 };
+
+const scheduleTime = (hhmm) => (hhmm === "00:00" ? "12:00 midnight" : formatTime(hhmm));
 
 /* ---------------------------------------------------------------- artwork -- */
 
@@ -179,28 +182,37 @@ function invitationHtml(payload, card, srcDir) {
     if (day) day.events.push(evt);
     else days.push({ date: evt.date, events: [evt] });
   }
-  const details = (evt) => [eventTime(evt), dressCodes && evt.attire].filter(Boolean);
+  const schedule = (evt) =>
+    (evt.schedule || [])
+      .map((s) => `<p>${esc(s.label)} · ${esc(scheduleTime(s.time))}</p>${s.place ? `<p class="from">${esc(s.place)}</p>` : ""}`)
+      .join("");
+  // Name the venue under each day only when the functions are not all in one place
+  const samePlace = events.every((evt) => evt.venueId === wedding.venueId);
+  const place = (evts) => {
+    const names = new Set(evts.map((evt) => venues.find((v) => v.id === evt.venueId)?.name || ""));
+    return !samePlace && names.size === 1 && !names.has("") ? `<p class="where">at ${esc([...names][0])}</p>` : "";
+  };
   const programme =
     events.length > 1
       ? `<div class="programme">
       <div class="heading">${LOTUS}<p class="script" lang="gu">${esc(card.programmeScript)}</p><h2>${esc(card.programmeTitle)}</h2></div>
       <div class="days">${days
         .map(
-          (d) => `<div class="day"><p class="date">${esc(formatDate(d.date, { weekday: "long", day: "numeric", month: "long" }).replace(" ", ", "))}</p>${d.events
-            .map((evt) => {
-              const place = venues.length > 1 ? venues.find((v) => v.id === evt.venueId)?.name : "";
-              const [time, dress] = details(evt);
-              return `<div class="event"><h3>${esc(evt.name)}</h3><p>${esc(time)}</p>${place ? `<p>${esc(place)}</p>` : ""}${dress ? `<p class="dress">${esc(dress)}</p>` : ""}</div>`;
-            })
+          (d) => `<div class="day"><p class="date">${esc(formatDate(d.date, { weekday: "long", day: "numeric", month: "long" }).replace(" ", ", "))}</p>${place(d.events)}${d.events
+            .map(
+              (evt) =>
+                `<div class="event"><h3>${esc(evt.name)}</h3>${eventTime(evt) && evt !== wedding ? `<p>${esc(eventTime(evt))}</p>` : ""}${schedule(evt)}${dressCodes && evt.attire ? `<p class="dress">${esc(evt.attire)}</p>` : ""}</div>`
+            )
             .join("")}</div>`
         )
         .join("")}</div>
     </div>`
       : "";
 
-  const rows = programme ? Math.max(...days.map((d) => d.events.length)) : 0;
+  const height = (evt) => 45 + (eventTime(evt) && evt !== wedding ? 16 : 0) + (evt.schedule || []).reduce((sum, s) => sum + (s.place ? 29 : 16), 0);
+  const tallest = Math.max(...days.map((d) => (place(d.events) ? 18 : 0) + d.events.reduce((sum, evt) => sum + height(evt), 0)));
   const families = [card.brideFamily, card.groomFamily].filter(Boolean).join("\n").split("\n").filter(Boolean).length;
-  const H = 884 + (programme ? 96 + rows * 58 : 0) + families * 20;
+  const H = 884 + (programme ? 116 + tallest : 22 + (wedding.schedule || []).length * 18) + families * 20;
 
   const ganesha = fs.readFileSync(path.join(srcDir, "assets/card/ganesha.svg"), "utf8").replace("<svg ", '<svg class="ganesha" ');
   const qr = venue?.qr ? `<img class="qr" src="${url(venue.qr)}" alt=""><p class="scan">Scan or tap for directions</p>` : "";
@@ -230,7 +242,7 @@ h1, h2, h3 { font-weight: 400; }
 .names { margin-top: -2px; }
 .names h1 { font: 400 66px/.98 Vibes, cursive; color: ${theme.jewel}; }
 .family { font: italic 400 16px/1.25 Cormorant, serif; color: ${theme.caramel}; }
-.weds { display: flex; align-items: center; justify-content: center; gap: 14px; font: italic 400 25px/1.1 Cormorant, serif; color: ${theme.goldDeep}; margin: 2px 0; }
+.weds { display: flex; align-items: center; justify-content: center; gap: 14px; font: italic 400 25px/1.1 Cormorant, serif; color: ${theme.goldDeep}; margin: 4px 0 7px; }
 .weds svg { width: 92px; height: 12px; }
 .when { font: 400 23px/1.3 Cormorant, serif; color: ${theme.jewel}; }
 .at { font: italic 400 16px/1.4 Cormorant, serif; }
@@ -241,13 +253,18 @@ h1, h2, h3 { font-weight: 400; }
 .heading .script { font-size: 13px; color: ${theme.goldDeep}; }
 .heading h2 { font: 400 25px/1.15 Cormorant, serif; color: ${theme.jewel}; margin-bottom: 8px; }
 .days { display: flex; justify-content: center; }
-.day { flex: 0 1 226px; padding: 0 12px; }
+.days { margin: 0 -14px; }
+.day { flex: ${days.length > 2 ? "0 1 auto; padding: 0 7px; min-width: 146px" : "0 1 232px; padding: 0 10px"}; white-space: nowrap; }
 .day + .day { border-left: 1px solid ${theme.gold}; }
 .date { font: italic 400 16.5px/1.3 Cormorant, serif; color: ${theme.goldDeep}; margin-bottom: 5px; }
+.where { font: italic 400 13.5px/1.2 Cormorant, serif; margin: -4px 0 5px; }
 .event + .event { margin-top: 7px; }
-.event h3 { font: 400 20px/1.12 Cormorant, serif; color: ${theme.jewel}; }
-.event p { font-size: 11px; line-height: 1.4; }
+.event h3 { font: 400 ${days.length > 2 ? 19 : 20}px/1.12 Cormorant, serif; color: ${theme.jewel}; }
+.event p { font-size: ${days.length > 2 ? 10.5 : 11}px; line-height: 1.4; }
 .event .dress { font: italic 400 14px/1.15 Cormorant, serif; color: ${theme.caramel}; }
+.event .from { font-size: 9.5px; line-height: 1.3; color: ${theme.caramel}; }
+.order { margin-top: 12px; font-size: 13px; line-height: 1.5; }
+.order .from { font: italic 400 14px/1.2 Cormorant, serif; color: ${theme.caramel}; }
 .closing { font: italic 400 18px/1.3 Cormorant, serif; }
 .directions { display: block; color: ${theme.caramel}; text-decoration: none; }
 .qr { width: 112px; height: 112px; display: block; margin: 0 auto 4px; padding: 3px; background: #FFFFFF; border: 1px solid ${theme.gold}; }
@@ -264,8 +281,9 @@ ${frame(theme, H)}
   </div>
   <div>
     <p class="when">on ${esc(formalDate(wedding.date))}</p>
-    ${programme ? "" : `<p class="at">${esc(eventTime(wedding))}${dressCodes && wedding.attire ? ` · Dress: ${esc(wedding.attire)}` : ""}</p>`}
+    <p class="at">${esc([eventTime(wedding), !programme && dressCodes && wedding.attire && `Dress: ${wedding.attire}`].filter(Boolean).join(" · "))}</p>
     ${venue ? `<p class="place"><i>at</i> ${esc(venue.name)}</p><p>${esc(venue.address)}</p>` : ""}
+    ${programme ? "" : `<div class="order">${schedule(wedding)}</div>`}
   </div>
   ${programme}
   <p class="closing">${lines(card.closing)}</p>

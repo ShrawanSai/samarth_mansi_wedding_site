@@ -120,9 +120,22 @@
   }
 
   function eventTime(evt) {
+    if (evt.showTime === false) return "";
     const start = formatTime(evt.start);
     if (!start) return "Time to be announced";
-    return evt.end ? `${start} – ${formatTime(evt.end)}` : start;
+    return evt.end ? `${start} – ${formatTime(evt.end)}` : `${start} onwards`;
+  }
+
+  const scheduleTime = (hhmm) => (hhmm === "00:00" ? "12:00 midnight" : formatTime(hhmm));
+
+  // Start and end for calendars. With no end time, allow an hour after the last thing on the schedule.
+  function eventSpan(evt) {
+    const at = (hhmm) => Date.parse(`${evt.date}T${hhmm}:00+05:30`);
+    const start = evt.showTime === false ? NaN : at(evt.start);
+    if (evt.end) return [start, at(evt.end)];
+    const hour = 3600000;
+    const later = (evt.schedule || []).map((s) => at(s.time) + (s.time < "05:00" ? 24 * hour : 0) + hour).filter(Number.isFinite);
+    return [start, Math.max(start + 2 * hour, ...later)];
   }
 
   function icsEscape(str) {
@@ -139,8 +152,7 @@
 
   function downloadIcs(evt, venues, coupleName, previewMode) {
     if (!evt) return;
-    const start = new Date(`${evt.date}T${evt.start}:00+05:30`);
-    const end = new Date(`${evt.date}T${evt.end}:00+05:30`);
+    const [start, end] = eventSpan(evt).map((ms) => new Date(ms));
     const timed = Number.isFinite(start.getTime()) && Number.isFinite(end.getTime()) && end > start;
     if (!/^\d{4}-\d{2}-\d{2}$/.test(evt.date || "")) return;
     // Until a time is set, save it as an all-day entry
@@ -158,8 +170,16 @@
       timed ? `DTSTART:${toUtcIcs(start)}` : `DTSTART;VALUE=DATE:${evt.date.replace(/-/g, "")}`,
       timed ? `DTEND:${toUtcIcs(end)}` : `DTEND;VALUE=DATE:${nextDay.replace(/-/g, "")}`,
       `SUMMARY:${icsEscape((previewMode ? "SAMPLE — " : "") + evt.name + " | " + coupleName)}`,
-      `LOCATION:${icsEscape(venue ? `${venue.name}, ${venue.address}` : "")}`,
-      `DESCRIPTION:${icsEscape(evt.attire ? "Dress code: " + evt.attire : "")}`,
+      ...(venue ? [`LOCATION:${icsEscape(`${venue.name}, ${venue.address}`)}`] : []),
+      `DESCRIPTION:${icsEscape(
+        [
+          eventTime(evt),
+          ...(evt.schedule || []).map((s) => `${s.label}: ${scheduleTime(s.time)}${s.place ? ` (${s.place})` : ""}`),
+          evt.attire ? `Dress code: ${evt.attire}` : "",
+        ]
+          .filter(Boolean)
+          .join("\n")
+      )}`,
       "END:VEVENT",
       "END:VCALENDAR",
       "",
@@ -434,7 +454,14 @@
                       <h3>${esc(evt.name)}</h3>
                       ${evt.ceremonial ? `<p class="ceremonial event-ceremonial"${langAttr}>${esc(evt.ceremonial)}</p>` : ""}
                       <p class="event-date">${esc(formatDate(evt.date, { weekday: "long", day: "numeric", month: "long" }))}</p>
-                      <p class="event-time">${esc(eventTime(evt))}</p>
+                      ${eventTime(evt) ? `<p class="event-time">${esc(eventTime(evt))}</p>` : ""}
+                      ${
+                        evt.schedule?.length
+                          ? `<ul class="event-schedule${evt.schedule.length > 2 ? " is-grid" : ""}">${evt.schedule
+                              .map((s) => `<li><span>${esc(s.label)}</span> <b>${esc(scheduleTime(s.time))}</b>${s.place ? `<small>${esc(s.place)}</small>` : ""}</li>`)
+                              .join("")}</ul>`
+                          : ""
+                      }
                       ${
                         isOn("dressCodes") && evt.attire
                           ? `<div class="attire">
@@ -468,6 +495,13 @@
         </section>`;
     }
 
+    // When some functions are held elsewhere, say which ones this venue is for
+    const venueEvents = (v) => {
+      const here = events.filter((evt) => evt.venueId === v.id).map((evt) => evt.name);
+      if (here.length === events.length) return "";
+      return `<p class="venue-for">For ${esc(new Intl.ListFormat("en-GB", { type: "conjunction" }).format(here))}</p>`;
+    };
+
     if (isOn("venues") && venues.length > 0) {
       html += `
         <section id="venues" class="page venues-section section-wrap">
@@ -492,6 +526,7 @@
                     <div class="venue-copy">
                       <h3>${esc(v.name)}</h3>
                       <p class="venue-address">${esc(v.address)}</p>
+                      ${venueEvents(v)}
                       ${qr ? '<p class="venue-scan">Scan or tap the code for directions</p>' : ""}
                       ${mapHref ? `<a class="btn btn-dark" href="${mapHref}" target="_blank" rel="noopener noreferrer">${esc(v.mapLabel || "Open in Google Maps")} ↗</a>` : ""}
                     </div>

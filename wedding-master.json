@@ -97,7 +97,7 @@
     "ceremonialHindi": "मंगलमय मिलन",
     "city": "Surat, Gujarat",
     "weddingDate": "2027-02-21",
-    "countdownAt": "2027-02-21T11:00:00+05:30",
+    "countdownAt": "2027-02-21T19:00:00+05:30",
     "timezone": "Asia/Kolkata",
     "photos": [
       { "photo": "assets/couple/photo.jpg", "photoPosition": "50% 60%" },
@@ -144,7 +144,7 @@
     {
       "id": "laxmi-villa",
       "name": "Laxmi Villa Party Lawns",
-      "address": "Surat, Gujarat",
+      "address": "Hazira Road, Chikuwadi, Bhatha, Surat – 394510",
       "mapsUrl": "https://maps.app.goo.gl/d9NEVH8PRAwrxLQT9",
       "mapLabel": "Open in Google Maps",
       "qr": "assets/venue/qr.png"
@@ -152,16 +152,32 @@
   ],
   "events": [
     {
+      "id": "ganesh-sthapna",
+      "photo": "assets/events/ganesh-sthapna/photo.jpg",
+      "photoPosition": "50% 50%",
+      "name": "Ganesh Sthapna",
+      "ceremonial": "गणेश स्थापना",
+      "ceremonialLang": "hi",
+      "date": "2027-02-19",
+      "start": "09:00",
+      "end": "",
+      "venueId": "",
+      "schedule": [{ "label": "Mandap Muhurat", "time": "09:00" }],
+      "attire": "Simple & Traditional",
+      "illustrationAlt": "Brush-stroke illustration of Lord Ganesha"
+    },
+    {
       "id": "mehendi",
       "photo": "assets/events/mehendi/photo.jpg",
       "photoPosition": "50% 60%",
       "name": "Mehendi",
       "ceremonial": "मेहंदी",
       "ceremonialLang": "hi",
-      "date": "2027-02-20",
+      "date": "2027-02-19",
       "start": "",
       "end": "",
-      "venueId": "laxmi-villa",
+      "showTime": false,
+      "venueId": "",
       "attire": "Festive & Floral",
       "illustrationAlt": "Fine-line Indian heritage illustration of henna-adorned hands and botanicals"
     },
@@ -170,12 +186,13 @@
       "photo": "assets/events/haldi/photo.jpg",
       "photoPosition": "50% 70%",
       "name": "Haldi",
-      "ceremonial": "हल्दी",
+      "ceremonial": "फूलों की हल्दी",
       "ceremonialLang": "hi",
       "date": "2027-02-20",
-      "start": "",
+      "start": "09:00",
       "end": "",
       "venueId": "laxmi-villa",
+      "schedule": [{ "label": "Lunch", "time": "12:00" }],
       "attire": "Shades of Pink",
       "colors": [
         { "name": "Blush", "hex": "#F4C9C6" },
@@ -185,16 +202,32 @@
       "illustrationAlt": "Fine-line Indian heritage illustration of haldi bowls, kalash, and marigolds"
     },
     {
+      "id": "engagement",
+      "photo": "assets/events/engagement/photo.jpg",
+      "photoPosition": "50% 50%",
+      "name": "Engagement",
+      "ceremonial": "सगाई",
+      "ceremonialLang": "hi",
+      "date": "2027-02-20",
+      "start": "19:00",
+      "end": "",
+      "venueId": "laxmi-villa",
+      "schedule": [{ "label": "Dinner", "time": "20:00" }],
+      "attire": "Evening Glamour",
+      "illustrationAlt": "Fine-line illustration of two engagement rings"
+    },
+    {
       "id": "sangeet",
       "photo": "assets/events/sangeet/photo.jpg",
       "photoPosition": "40% 60%",
-      "name": "Sangeet",
+      "name": "Sangeet & DJ Night",
       "ceremonial": "संगीत",
       "ceremonialLang": "hi",
       "date": "2027-02-20",
-      "start": "19:30",
-      "end": "23:00",
+      "start": "19:00",
+      "end": "",
       "venueId": "laxmi-villa",
+      "schedule": [{ "label": "Dinner", "time": "20:00" }],
       "attire": "Evening Glamour",
       "illustrationAlt": "Fine-line Indian heritage illustration of sitar, tabla, ghungroo, and lanterns"
     },
@@ -207,8 +240,9 @@
       "ceremonialLang": "gu",
       "date": "2027-02-21",
       "start": "09:00",
-      "end": "13:00",
+      "end": "",
       "venueId": "laxmi-villa",
+      "schedule": [{ "label": "Lunch", "time": "12:00" }],
       "attire": "Simple & Traditional",
       "illustrationAlt": "Fine-line Indian heritage illustration of a kalash with coconut, mango leaves and marigolds"
     },
@@ -220,9 +254,15 @@
       "ceremonial": "શુભ લગ્ન",
       "ceremonialLang": "gu",
       "date": "2027-02-21",
-      "start": "",
+      "start": "19:00",
       "end": "",
       "venueId": "laxmi-villa",
+      "schedule": [
+        { "label": "Barat", "time": "18:00", "place": "from Hanuman Mandir, Hazira Road" },
+        { "label": "Jaymala", "time": "20:00" },
+        { "label": "Dinner", "time": "20:30" },
+        { "label": "Wedding Ceremony", "time": "00:00" }
+      ],
       "attire": "Traditional Elegance",
       "illustrationAlt": "Fine-line Indian heritage illustration of a floral wedding mandap and sacred fire"
     }
@@ -230,8 +270,8 @@
   "invitationCard": {
     "shlok": "વક્રતુંડ મહાકાય સૂર્યકોટિ સમપ્રભ ।\nનિર્વિઘ્નં કુરુ મે દેવ સર્વકાર્યેષુ સર્વદા ॥",
     "request": "With the blessings of our elders and families,\nwe request the honour of your presence\nat the wedding of",
-    "brideFamily": "",
-    "groomFamily": "",
+    "brideFamily": "Daughter of Shree Jugal Kishor Singh & Smt. Savita Singh",
+    "groomFamily": "Son of Shree Satish Narayanan Nair & Smt. Purvi Satish Nair",
     "programmeTitle": "Wedding Celebrations",
     "programmeScript": "માંગલિક પ્રસંગો",
     "closing": "Your presence and blessings will make our joy complete."
@@ -278,9 +318,9 @@
   "tiers": [
     {
       "id": "family",
-      "label": "Immediate Family & Close Friends (All 5 Events)",
+      "label": "Immediate Family & Close Friends (All 7 Events)",
       "token": "k9x4m2p7q3v8",
-      "allowedEvents": ["mehendi", "haldi", "sangeet", "grah-shanti", "wedding"]
+      "allowedEvents": ["ganesh-sthapna", "mehendi", "haldi", "engagement", "sangeet", "grah-shanti", "wedding"]
     },
     {
       "id": "friends",

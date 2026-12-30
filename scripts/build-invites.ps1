@@ -53,7 +53,7 @@ $EventMap = @{}
 foreach ($e in $Master.events) {
   if ($e.id -notmatch '^[a-z0-9-]+$') { Fail "Invalid event id: $($e.id)" }
   if ($EventMap.ContainsKey($e.id)) { Fail "Duplicate event id: $($e.id)" }
-  if (-not $VenueMap.ContainsKey($e.venueId)) { Fail "Event '$($e.id)' references unknown venueId '$($e.venueId)'" }
+  if ($e.venueId -and -not $VenueMap.ContainsKey($e.venueId)) { Fail "Event '$($e.id)' references unknown venueId '$($e.venueId)'" }
   $EventMap[$e.id] = $e
 }
 

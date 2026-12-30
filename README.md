@@ -22,7 +22,7 @@ A bespoke, mobile-first digital wedding invitation built for **Mansi & Samarth**
    - **Node.js (Mac/Linux/Windows):** `npm run build`
 2. Open [`INVITE_LINKS.md`](INVITE_LINKS.md) to see all generated links.
 3. Double-click any of these files directly in Chrome/Edge to preview each guest group offline:
-   - **All 5 Events (Family):** `dist/i/k9x4m2p7q3v8/index.html`
+   - **All 7 Events (Family):** `dist/i/k9x4m2p7q3v8/index.html`
    - **Sangeet & Wedding (Friends):** `dist/i/r3t8w1q5n6y2/index.html`
    - **Wedding Only:** `dist/i/b7n2v6z9c4h8/index.html`
    - **No Token (Private Gate):** `dist/index.html`
@@ -53,7 +53,7 @@ src/assets/
 ├── countdown/photo.jpg           # Behind the countdown
 ├── story/milestone-1.jpg … -3    # Newspaper photos
 ├── gallery/photo-1.jpg … -4      # Edge-to-edge photo band above the celebrations
-├── events/<event>/photo.jpg      # Large photo for mehendi, haldi, sangeet, grah-shanti, wedding
+├── events/<event>/photo.jpg      # Large photo for each function (ganesh-sthapna, mehendi, haldi, engagement, sangeet, grah-shanti, wedding)
 ├── events/<event>/artwork.jpg    # Small line illustration for each event
 ├── venue/qr.png                  # Venue QR code
 ├── closing/photo.jpg             # Closing background photo
@@ -65,7 +65,7 @@ If a photo is cropped badly, adjust its `photoPosition` in `wedding-master.json`
 
 **Our Story notes:** each newspaper photo turns over when tapped. Write the back of each card in its `text` under `story.milestones` (two to four sentences, up to about 60 words, fits the smallest phones). While `previewMode` is `true` an empty `text` shows a reminder; once it is `false`, a card with no text simply stays a photo.
 
-**Event times:** `start` and `end` use the 24-hour clock (`"19:30"`). Leave them empty (`""`) and the site and PDF say "Time to be announced", and the calendar button saves an all-day entry. Events appear in the order they are listed.
+**Event times:** `start` and `end` use the 24-hour clock (`"19:30"`). Leave them empty (`""`) and the site and PDF say "Time to be announced", and the calendar button saves an all-day entry. With only a `start`, the time reads "7:00 PM onwards". Set `"showTime": false` to leave the time out altogether, and `"venueId": ""` to leave the venue out (Mehendi uses both). `schedule` lists things within a function, such as lunch or the barat; `"00:00"` shows as midnight. Events appear in the order they are listed.
 
 **Dress codes:** `attire` is the text. Add `colors` to an event to show colour dots under it, or leave `colors` out for none.
 
